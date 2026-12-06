@@ -30,7 +30,7 @@ games/                 各游戏独立 HTML 入口
 src/components/ui/     shadcn/ui 风格基础组件
 src/components/game/   游戏运行外壳与兼容层
 src/entries/           各页面 React 挂载入口
-src/games/catalog.js   门户游戏清单
+src/games/             游戏源码与门户游戏清单
 src/pages/             门户页面
 src/styles/            Tailwind 与全局视觉样式
 ```
