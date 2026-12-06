@@ -82,10 +82,12 @@ function GameCard({ game, index }) {
 }
 
 export function Portal() {
+  const homeHref = import.meta.env.BASE_URL
+
   return (
     <main className="portal-shell">
       <header className="site-header page-width">
-        <a href="/" className="brand" aria-label="虫虫的游戏盒首页">
+        <a href={homeHref} className="brand" aria-label="虫虫的游戏盒首页">
           <span className="brand-bug"><Bug /></span>
           <span><strong>虫虫的游戏盒</strong><small>CHONGCHONG&apos;S GAME BOX</small></span>
         </a>

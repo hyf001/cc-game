@@ -1,3 +1,5 @@
+const basePath = import.meta.env.BASE_URL
+
 export const games = [
   {
     id: "snake",
@@ -6,7 +8,7 @@ export const games = [
     englishTitle: "NEON SNAKE",
     description: "吃掉彩色能量，让小蛇越变越长。别撞到墙，也别撞到自己！",
     tags: ["反应力", "无限挑战"],
-    href: "/games/snake/",
+    href: `${basePath}games/snake/`,
     theme: "snake",
   },
   {
@@ -16,7 +18,7 @@ export const games = [
     englishTitle: "INK ARENA",
     description: "和五名队友一起迎战怪物，闯过一波又一波的擂台挑战！",
     tags: ["动作", "团队战斗"],
-    href: "/games/ink-arena/",
+    href: `${basePath}games/ink-arena/`,
     theme: "arena",
   },
 ]

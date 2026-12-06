@@ -15,6 +15,14 @@ npm run dev
 npm run build
 ```
 
+部署到服务器：
+
+```bash
+npm run deploy
+```
+
+部署脚本会使用 `/opt/cc-game/releases/` 保存版本，通过 `/opt/cc-game/current` 原子切换当前版本，并平滑重新加载 Nginx。线上地址为 `https://chatq.nanbende.com/cc-game/`。如需覆盖默认值，可设置 `SSH_KEY`、`REMOTE_HOST`、`REMOTE_ROOT`、`PUBLIC_URL`、`PUBLIC_DOMAIN`、`PUBLIC_IP` 或 `BASE_PATH` 环境变量。
+
 构建产物位于 `dist/`，可以部署到任意静态网站托管服务，不需要后端。
 
 ## 页面入口

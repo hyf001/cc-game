@@ -42,6 +42,7 @@ function splitLegacyDocument(html) {
 export function LegacyGameFrame({ html, gameId }) {
   const hostRef = useRef(null)
   const [error, setError] = useState("")
+  const homeHref = import.meta.env.BASE_URL
 
   useEffect(() => {
     const style = document.createElement("style")
@@ -73,7 +74,7 @@ export function LegacyGameFrame({ html, gameId }) {
 
   return (
     <div className="legacy-game-root">
-      <a className="game-home-link" href="/" aria-label="返回虫虫的游戏盒">
+      <a className="game-home-link" href={homeHref} aria-label="返回虫虫的游戏盒">
         <Bug /><span>返回游戏盒</span>
       </a>
       <div ref={hostRef} className={`legacy-game-host ${gameId}`} />
