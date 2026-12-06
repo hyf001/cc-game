@@ -57,8 +57,25 @@ function ArenaArt() {
   )
 }
 
+function PaperCuttingArt() {
+  return (
+    <div className="game-art paper-cutting-art" aria-hidden="true">
+      <span className="paper-grain" />
+      <span className="paper-sheet paper-sheet-back" />
+      <span className="paper-sheet paper-sheet-front"><i>花</i></span>
+      <span className="paper-scissors">✂</span>
+      <span className="paper-scrap scrap-one">◆</span>
+      <span className="paper-scrap scrap-two">✦</span>
+    </div>
+  )
+}
+
 function GameCard({ game, index }) {
-  const art = game.theme === "snake" ? <SnakeArt /> : <ArenaArt />
+  const art = {
+    snake: <SnakeArt />,
+    arena: <ArenaArt />,
+    "paper-cutting": <PaperCuttingArt />,
+  }[game.theme]
   return (
     <Card className={`game-card game-card-${game.theme}`} style={{ "--card-index": index }}>
       <a href={game.href} className="card-link" aria-label={`开始玩${game.title}`} />

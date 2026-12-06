@@ -12,6 +12,6 @@
 
 ## 当前游戏兼容方式
 
-霓虹贪吃蛇和墨色擂台原本都是单文件 Canvas 游戏。旧控制器源码已经分别归档在 `snake/legacy.html` 和 `ink-arena/legacy.html`，由 `LegacyGameFrame` 在 React 页面生命周期中挂载，不使用 iframe，因此仍能共享统一入口和门户返回按钮。
+霓虹贪吃蛇、墨色擂台和一纸生花原本都是单文件 Canvas 游戏。旧控制器源码已经分别归档在各游戏目录的 `legacy.html`，由 `LegacyGameFrame` 在 React 页面生命周期中挂载，不使用 iframe，因此仍能共享统一入口和门户返回按钮。
 
 新增游戏应优先直接编写 React 组件；旧游戏可以继续使用兼容层，再逐步把控制器拆分成组件和 hooks。

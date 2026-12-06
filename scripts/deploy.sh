@@ -43,6 +43,7 @@ VITE_BASE_PATH="$BASE_PATH" npm run build
 test -f dist/index.html
 test -f dist/games/snake/index.html
 test -f dist/games/ink-arena/index.html
+test -f dist/games/paper-cutting/index.html
 tar -C dist -czf "$ARCHIVE" .
 
 printf '\n[3/5] Uploading release %s\n' "$RELEASE_ID"
@@ -79,6 +80,7 @@ tar -xzf "$archive" -C "$release_dir"
 test -f "$release_dir/index.html"
 test -f "$release_dir/games/snake/index.html"
 test -f "$release_dir/games/ink-arena/index.html"
+test -f "$release_dir/games/paper-cutting/index.html"
 
 cat > "$snippet" <<EOF
 # Managed by /opt/cc-game deployment script.

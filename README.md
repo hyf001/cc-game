@@ -30,6 +30,7 @@ npm run deploy
 - `/`：游戏门户
 - `/games/snake/`：霓虹贪吃蛇
 - `/games/ink-arena/`：墨色擂台
+- `/games/paper-cutting/`：一纸生花
 
 ## 项目结构
 

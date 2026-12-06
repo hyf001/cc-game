@@ -115,6 +115,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .game-card .text-muted-foreground { min-height: 52px; }
 .game-card-snake { background: #f8fbff; }
 .game-card-arena { margin-top: 54px; background: #fffdf7; }
+.game-card-paper-cutting { background: #fffaf0; }
 .snake-art { background: radial-gradient(circle at 50% 50%, #173153, #080b16 75%); }
 .pixel-grid { position: absolute; inset: 0; background-image: linear-gradient(#59e1f512 1px, transparent 1px), linear-gradient(90deg,#59e1f512 1px,transparent 1px); background-size: 25px 25px; }
 .energy { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #ff4acb; box-shadow: 0 0 24px #ff4acb, inset 0 0 0 5px white; }
@@ -130,6 +131,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .stick { position: absolute; width: 90px; height: 145px; transform-origin: bottom; }.stick i { display: block; position: absolute; background: #dbfc85; }.stick .head { left: 32px; top: 0; width: 34px; height: 34px; border-radius: 50%; }.stick .body { left: 46px; top: 30px; width: 8px; height: 65px; border-radius: 6px; }.stick .arm,.stick .leg { left: 45px; width: 8px; height: 55px; border-radius: 6px; transform-origin: 4px 4px; }.stick .arm { top: 40px; }.stick .leg { top: 87px; }.stick .a1 { transform: rotate(56deg); }.stick .a2 { transform: rotate(-48deg); }.stick .l1 { transform: rotate(27deg); }.stick .l2 { transform: rotate(-30deg); }
 .fighter-one { left: 23%; bottom: 19%; transform: rotate(-5deg); }.fighter-two { right: 19%; bottom: 40%; transform: scaleX(-1) rotate(10deg); }.fighter-two i { background: #ff8eac; }
 .impact { position: absolute; left: 53%; top: 20%; color: white; font-size: 5.5rem; text-shadow: 0 0 24px #ba9cfa; transform: rotate(18deg); }
+.paper-cutting-art { background: linear-gradient(135deg, #f6ead4, #e5c89d); }
+.paper-grain { position: absolute; inset: 0; opacity: .22; background-image: radial-gradient(#6f3024 1px, transparent 1px); background-size: 18px 18px; }
+.paper-sheet { position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; border: 3px solid var(--ink); border-radius: 9px; box-shadow: 7px 8px 0 #7d1420; }
+.paper-sheet-back { background: #df4b36; transform: translate(-62%, -45%) rotate(-12deg); }
+.paper-sheet-front { display: grid; place-items: center; color: #fff0d7; background: #b71920; transform: translate(-42%, -55%) rotate(7deg); clip-path: polygon(50% 0, 61% 25%, 85% 15%, 75% 40%, 100% 50%, 75% 60%, 85% 85%, 61% 75%, 50% 100%, 39% 75%, 15% 85%, 25% 60%, 0 50%, 25% 40%, 15% 15%, 39% 25%); }
+.paper-sheet-front i { font: 900 4.6rem/1 "STKaiti", "KaiTi", serif; font-style: normal; transform: rotate(-7deg); }
+.paper-scissors { position: absolute; z-index: 3; right: 14%; bottom: 12%; color: #342620; font-size: 5.5rem; filter: drop-shadow(4px 5px 0 #fff3d5); transform: rotate(-22deg); }
+.paper-scrap { position: absolute; color: #a51519; font-size: 2rem; }.scrap-one { left: 10%; top: 17%; transform: rotate(16deg); }.scrap-two { right: 11%; top: 14%; color: #d99b34; font-size: 3rem; }
 .coming-card { position: relative; grid-column: 1 / -1; justify-self: center; width: min(430px, 100%); min-height: 230px; padding: 45px; text-align: center; border-style: dashed; background: #fff8e8aa; box-shadow: 6px 8px 0 #25252d55; transform: rotate(-1deg); }
 .coming-card h3 { margin: 16px 0 8px; font-size: 2rem; }.coming-card p { margin: 0; color: #5b5864; line-height: 1.6; font-weight: 700; }
 .bubble-row { display: flex; align-items: end; justify-content: center; gap: 7px; height: 31px; }.bubble-row i { display: block; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: #77d68c; }.bubble-row i:nth-child(2) { width: 20px; height: 20px; background: #ffd84d; }.bubble-row i:nth-child(3) { width: 29px; height: 29px; background: #ff6b6b; }

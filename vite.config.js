@@ -17,6 +17,7 @@ export default defineConfig({
         portal: resolve(import.meta.dirname, "index.html"),
         snake: resolve(import.meta.dirname, "games/snake/index.html"),
         inkArena: resolve(import.meta.dirname, "games/ink-arena/index.html"),
+        paperCutting: resolve(import.meta.dirname, "games/paper-cutting/index.html"),
       },
     },
   },

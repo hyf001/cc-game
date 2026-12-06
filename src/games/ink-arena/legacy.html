@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10101a">
@@ -23,12 +22,13 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 .eyebrow{color:var(--purple);font:800 11px ui-monospace,monospace;letter-spacing:.28em}.card h1{font-size:clamp(35px,7vw,72px);line-height:1.05;letter-spacing:.08em;margin:10px 0 8px;font-weight:950;text-shadow:3px 3px #644b81}.card p{font-size:14px;color:#c6bfd6;margin:0 0 19px}.primary{color:#171b10;background:var(--lime);border:0;border-radius:8px;min-width:154px;padding:11px 20px;font-weight:850;box-shadow:0 4px #92ab52}.primary:hover{background:#edffba}.primary:active{transform:translateY(2px);box-shadow:0 2px #92ab52}
 .toast{position:absolute;z-index:1;inset:16px 0 auto;text-align:center;pointer-events:none;color:#e6d8ff;font-size:clamp(17px,3vw,27px);font-weight:850;text-shadow:0 2px 6px #0b0614}
 .hazard-notice{position:absolute;z-index:1;inset:auto 9px 9px;text-align:center;pointer-events:none;color:#ffe2a7;font-weight:750;font-size:clamp(12px,2.4vw,17px);text-shadow:0 2px 6px #0b0614}
-.controls{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:13px 22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}.hint{display:flex;align-items:center;gap:6px;white-space:nowrap}.hint:first-child{margin-right:3px}.controls .dash{margin-left:auto}.ready{color:var(--lime)}kbd{display:inline-grid;place-items:center;min-width:23px;padding:3px 5px;border:1px solid #484256;border-bottom-width:2px;border-radius:5px;background:#242032;color:#efe9fd;font:700 11px ui-monospace,monospace}.footer{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--dim);font-size:12px;padding:13px 3px}.footer strong{color:var(--lime);font:700 13px ui-monospace,monospace}
+.controls{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:13px 22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}.hint{display:flex;align-items:center;gap:6px;white-space:nowrap}.hint:first-child{margin-right:3px}.ready{color:var(--lime)}kbd{display:inline-grid;place-items:center;min-width:23px;padding:3px 5px;border:1px solid #484256;border-bottom-width:2px;border-radius:5px;background:#242032;color:#efe9fd;font:700 11px ui-monospace,monospace}.footer{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--dim);font-size:12px;padding:13px 3px}.footer strong{color:var(--lime);font:700 13px ui-monospace,monospace}
 .touch{display:none;justify-content:space-between;padding:10px;gap:10px;border-top:1px solid var(--line);touch-action:none}.touch div{display:flex;gap:6px}.touch button{height:49px;min-width:46px;padding:0 7px;border:1px solid #584b6f;border-radius:8px;background:#272137;font-weight:750;font-size:14px;touch-action:none;user-select:none}.touch button[data-key=j]{background:var(--lime);color:#16190f}
 @media(pointer:coarse),(max-width:650px){.touch{display:flex}.controls{display:none}.stage{min-height:255px}.hud{padding:11px 11px;gap:10px}.top{margin-bottom:13px}.shell{padding-top:15px}.card{padding:17px 14px 19px}.card p{font-size:13px}.actions{gap:5px}.icon{padding:7px}.mark{width:34px;height:34px;font-size:21px}.brand{gap:7px}}
 .touch button[data-key=l]{background:#563126;color:#ffd2a5;min-width:51px}
+.touch{flex-wrap:wrap}.touch button[data-key=k]{background:#513324;color:#ffd69f}
 @media(max-width:370px){.touch div{gap:4px}.touch button{min-width:37px;padding-inline:4px}}
-.ally-health{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.ally-health{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .ally-card{min-width:0;padding:7px 9px;background:#191b27;border:1px solid #30364b;border-radius:7px}
 .ally-card-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 6px;color:#d6ecf5;font-size:12px}
 .ally-card-header output{color:#9be7ed;font:700 11px ui-monospace,monospace;white-space:nowrap}
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 <main class="shell">
 <header class="top">
   <div class="brand"><span class="mark" aria-hidden="true">✦</span><div><strong>小人大战</strong><small>INK ARENA</small></div></div>
-  <div class="actions"><button class="icon" id="sound" type="button" aria-pressed="false">音效关</button><button class="icon" id="pause" type="button" disabled>暂停</button><button class="icon" id="restart" type="button" disabled>重开</button></div>
+  <div class="actions"><button class="icon" id="sound" type="button" aria-pressed="false">音效关</button><button class="icon" id="pause" type="button" disabled="">暂停</button><button class="icon" id="restart" type="button" disabled="">重开</button></div>
 </header>
 <section class="cabinet" aria-label="墨色擂台">
   <div class="hud">
@@ -64,28 +64,27 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
   <div class="stage">
     <canvas width="1080" height="528" aria-label="火柴人对战画面">请使用支持 Canvas 的浏览器。</canvas>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <div class="hazard-notice" id="hazardNotice" aria-live="polite" hidden></div>
+    <div class="hazard-notice" id="hazardNotice" aria-live="polite" hidden=""></div>
     <div class="overlay" id="overlay">
       <div class="card">
         <span class="eyebrow" id="eyebrow">INK ARENA</span>
         <h1 id="title">墨色擂台</h1>
-        <p id="description">每波随机刷新武器和补给，登上高台也能拾取。<br>与五名队友连闯 50 波，击败三位擂主。</p>
+        <p id="description">每波随机刷新武器和补给，登上高台也能拾取。与七名队友连闯 50 波，击败三位擂主。</p>
         <button class="primary" id="start" type="button">开始战斗</button>
       </div>
     </div>
   </div>
   <div class="controls" aria-label="键盘操作">
     <span class="hint"><kbd>A</kbd><kbd>D</kbd> 或 <kbd>←</kbd><kbd>→</kbd> 移动</span>
-    <span class="hint"><kbd>W</kbd> 或 <kbd>空格</kbd> 跳跃</span>
+    <span class="hint"><kbd>W</kbd><kbd>↑</kbd> 或 <kbd>空格</kbd> 跳跃</span>
     <span class="hint"><kbd>J</kbd> 攻击</span>
-    <span class="hint"><kbd>K</kbd> 闪避</span>
     <span class="hint"><kbd>L</kbd> 火弦标五连发 <span id="bladeStatus" class="ready">就绪</span></span>
+    <span class="hint"><kbd>K</kbd> 投掷手雷</span>
     <span class="hint"><kbd>P</kbd> 暂停</span>
-    <span class="dash ready" id="dashStatus">闪避就绪</span>
   </div>
   <div class="touch" aria-label="触屏操作">
-    <div><button type="button" data-key="a" aria-label="向左">◀</button><button type="button" data-key="d" aria-label="向右">▶</button></div>
-    <div><button type="button" data-key="w">跳跃</button><button type="button" data-key="j">攻击</button><button type="button" data-key="k" id="touchDash">闪避</button><button type="button" data-key="l" id="touchBlade" aria-label="释放火弦标五连发" disabled>火弦标</button></div>
+    <div><button type="button" data-key="a" aria-label="向左">◀</button><button type="button" data-key="d" aria-label="向右">▶</button><button type="button" data-key="k" id="touchGrenade" disabled="">手雷</button></div>
+    <div><button type="button" data-key="arrowup">跳跃</button><button type="button" data-key="j">攻击</button><button type="button" data-key="l" id="touchBlade" aria-label="释放火弦标五连发" disabled="">火弦标</button></div>
   </div>
   <div class="ally-health" role="group" aria-label="队友血量">
     <div class="ally-card" id="ally-card-A">
@@ -118,24 +117,39 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
       <span class="ally-weapon" id="ally-weapon-E">能量刃 · 无限</span>
       <span class="ally-pulse" id="ally-pulse-E">电磁波 · 7 秒</span>
     </div>
+    <div class="ally-card" id="ally-card-F">
+      <div class="ally-card-header"><span>队友F</span><output id="ally-hp-F">800 / 800</output></div>
+      <progress id="ally-bar-F" aria-label="队友F血量" value="800" max="800"></progress>
+      <span class="ally-weapon" id="ally-weapon-F">能量刃 · 无限</span>
+      <span class="ally-pulse" id="ally-pulse-F">电磁波 · 8 秒</span>
+    </div>
+    <div class="ally-card" id="ally-card-G">
+      <div class="ally-card-header"><span>队友G</span><output id="ally-hp-G">800 / 800</output></div>
+      <progress id="ally-bar-G" aria-label="队友G血量" value="800" max="800"></progress>
+      <span class="ally-weapon" id="ally-weapon-G">能量刃 · 无限</span>
+      <span class="ally-pulse" id="ally-pulse-G">电磁波 · 9 秒</span>
+    </div>
   </div>
 </section>
-<footer class="footer"><span id="equipment" aria-live="polite">武器：空手</span><span>队友 <strong id="allyCount">5 / 5</strong></span><span>最高分 <strong id="best">0000</strong></span></footer>
+<footer class="footer"><span id="equipment" aria-live="polite">武器：空手</span><span>队友 <strong id="allyCount">7 / 7</strong></span><span>最高分 <strong id="best">0000</strong></span></footer>
 <section class="instructions" aria-labelledby="instructions-heading">
   <h2 id="instructions-heading">操作说明</h2>
   <dl class="instruction-keys">
     <div><dt>左右移动</dt><dd>A / D 或 ← / →</dd></div>
     <div><dt>跳跃</dt><dd>W、↑ 或空格</dd></div>
     <div><dt>攻击</dt><dd>J</dd></div>
-    <div><dt>闪避</dt><dd>K</dd></div>
+    <div><dt>投掷手雷</dt><dd>K</dd></div>
     <div><dt>火弦标五连发</dt><dd>L</dd></div>
     <div><dt>暂停 / 继续</dt><dd>P 或 Esc</dd></div>
   </dl>
   <p>空手普攻每次命中造成 60 点伤害。手机可用画面下方的触屏按钮。靠近道具即可拾取，空手时可拾取武器。</p>
-  <p>玩家的护盾挡住一次攻击后会消耗，并弹开附近的敌人。</p>
+  <p>护盾最多能挡下 50 发机枪子弹，或挡一次普通攻击。玩家的护盾耗尽时会弹开附近的敌人。</p>
   <p>角色在空中碰到擂台的左右边缘时会弹回场内。</p>
-  <p>每波刷新 6 把武器。队友会分头搜寻地面和高台上的武器，手里的武器快用完时会优先找下一把。</p>
-  <p>队友会自己跳上平台追敌、找武器，遇到攻击也会主动闪避，并自动释放电磁波，对近处的敌人造成 700 点伤害并击退，冷却 10 秒。</p>
+  <p>每波刷新一把机枪，空手的玩家和对手都能拾取。每把有 50 发，每发 50 点伤害。按住 J 朝角色面向的方向平射。</p>
+  <p>每波刷新一枚手雷。拾取后按 K 投掷，落地时对范围内的敌人造成 700 点伤害。爆炸半径是队友电磁波的 1.5 倍，投出即消耗。</p>
+  <p>僵尸和队友倒下时会掉落捡来的武器和随身手雷。武器会保留剩余使用次数。</p>
+  <p>每波还会刷新 6 把近战武器。队友会分头搜寻地面和高台上的武器，手里的武器快用完时会优先找下一把。</p>
+  <p>队友会自己跳上平台追敌、找武器，并自动释放电磁波，对近处的敌人造成 700 点伤害并击退，冷却 10 秒。</p>
   <p>随机闪电会先标出落点，命中造成 300 点伤害。滚轮从擂台一侧横扫，命中造成 500 点伤害。看到警告就跳到中层或更高的平台。两种机关都会伤到双方。队友会自己撤出闪电落区、跳上高台躲滚轮。</p>
 </section>
 </main>
@@ -144,7 +158,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 const el = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
-const W = 1080, H = 528, GROUND = 420, DASH_SPEED = 790;
+const W = 1080, H = 528, GROUND = 420;
 const EDGE_BOUNCE_SPEED = 760;
 const PLAYER_MAX_HP = 900;
 const PLAYER_UNARMED_DAMAGE = 60;
@@ -179,18 +193,19 @@ const supplies = {
   hammer:{name:"星锤",color:"#ffcf8e",uses:3,damage:50,range:114,cooldown:.47},
   spear:{name:"光矛",color:"#8dc9ff",uses:4,damage:29,range:184,cooldown:.4},
   gloves:{name:"疾风拳套",color:"#ff9fc9",uses:7,damage:26,range:88,cooldown:.21},
+  machineGun:{name:"机枪",color:"#ffe587",uses:50,damage:50,speed:1100,cooldown:.08,range:420},
   heal:{name:"回血包",color:LIME},
   shield:{name:"护盾",color:shieldPulse.color},
   haste:{name:"加速药剂",color:"#ffd97d",duration:6},
-  recharge:{name:"充能晶体",color:"#8bebf7"}
+  grenade:{name:"手雷",color:"#ffb36b",damage:700,radius:allyPulse.radius*1.5,duration:.35}
 };
 const groundLootZones = [{left:62,right:225,y:GROUND},{left:855,right:1018,y:GROUND}];
 const lootKinds = Object.keys(supplies);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const held = new Set();
 const touchKeys = new Map();
-const ui = Object.fromEntries(["health","hp","wave","score","toast","hazardNotice","overlay","eyebrow","title","description","start","best","pause","restart","sound","dashStatus","touchDash","equipment","allyCount","bladeStatus","touchBlade"].map(id => [id,el(id)]));
-const allyHealth = ["A","B","C","D","E"].map(letter=>({
+const ui = Object.fromEntries(["health","hp","wave","score","toast","hazardNotice","overlay","eyebrow","title","description","start","best","pause","restart","sound","equipment","allyCount","bladeStatus","touchBlade","touchGrenade"].map(id => [id,el(id)]));
+const allyHealth = ["A","B","C","D","E","F","G"].map(letter=>({
   letter,card:el("ally-card-"+letter),value:el("ally-hp-"+letter),bar:el("ally-bar-"+letter),weaponStatus:el("ally-weapon-"+letter),pulseStatus:el("ally-pulse-"+letter)
 }));
 const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
@@ -199,6 +214,7 @@ let mode="ready", player, enemies, allies, effects, wave, score, best=0, nextWav
 let pickups=[],pulseEffects=[];
 let lightning,rollingWheel,lightningWait,rollerWait;
 let bladeShots=[], bladeCooldown=0;
+let bullets=[],grenades=[];
 let bladeVolleysLeft=0, bladeVolleyWait=0;
 try { best = Number(localStorage.getItem("ink-arena-best")) || 0; } catch {}
 const TOTAL_WAVES = 50;
@@ -227,17 +243,17 @@ const waveFormations = [
 ];
 const styles = {
   scout:{hp:500,speed:113,range:49,damage:11,windup:.4,size:1,color:PINK,value:100},
-  heavy:{hp:650,speed:81,range:62,damage:17,windup:.62,size:1.15,color:"#e3acff",value:160},
+  heavy:{hp:850,speed:81,range:62,damage:17,windup:.62,size:1.15,color:"#e3acff",value:160},
   ally:{hp:800,speed:132,range:55,damage:15,windup:.34,size:.94,color:"#79e8f2"},
   boss:{hp:1300,speed:98,range:77,damage:24,windup:.72,size:1.33,color:"#ffae72",value:350}
 };
 function fighter(x,facing,kind,delay=0,difficulty=0){
   const meta = styles[kind];
-  const hp = (meta?.hp ?? PLAYER_MAX_HP)+(meta&&kind!=="boss"?difficulty*6:0);
+  const hp = (meta?.hp ?? PLAYER_MAX_HP)+(kind==="scout"?difficulty*6:0);
   return {x,y:GROUND,vy:0,grounded:true,facing,kind,hp,max:hp,size:meta?.size??1,delay,
     speed:meta ? meta.speed+difficulty*1.5 : 0,damage:meta ? meta.damage+difficulty : 0,
-    weapon:null,weaponUses:0,guard:false,swingWeapon:null,
-    color:meta?.color??LIME,run:0,swing:0,wind:0,cool:.45,inv:0,flash:0,dash:0,dashCool:0,impact:0,push:0,dead:0};
+    weapon:null,weaponUses:0,hasGrenade:false,guard:false,swingWeapon:null,
+    color:meta?.color??LIME,run:0,swing:0,wind:0,cool:.45,inv:0,flash:0,impact:0,push:0,dead:0};
 }
 function reset(){
   player=fighter(300,1,"player");
@@ -250,6 +266,7 @@ function reset(){
   lightningWait=5+Math.random()*3;rollerWait=9+Math.random()*4;
   ui.hazardNotice.textContent="";ui.hazardNotice.hidden=true;
   bladeShots=[];bladeCooldown=0;
+  bullets=[];grenades=[];
   bladeVolleysLeft=0;bladeVolleyWait=0;
   updateHud();
 }
@@ -275,12 +292,11 @@ function updateHud(){
     bar.max=ally.max;bar.value=ally.hp;
     card.classList.toggle("down",ally.hp===0);
   });
-  const ready=player.dashCool<=0;
-  ui.dashStatus.textContent=ready?"闪避就绪":"闪避冷却";
-  ui.dashStatus.classList.toggle("ready",ready);
-  ui.touchDash.disabled=!ready&&mode==="playing";
-  const weaponText=player.weapon ? supplies[player.weapon].name+" · "+player.weaponUses+" 次" : "空手";
-  const equipmentText="武器："+weaponText+(player.guard?"  ｜  护盾已装备":"")
+  const hasGun=player.weapon==="machineGun";
+  const weaponText=player.weapon ? supplies[player.weapon].name+" · "+player.weaponUses+(hasGun?" 发":" 次") : "空手";
+  ui.touchGrenade.disabled=mode!=="playing"||!player.hasGrenade;
+  const equipmentText="武器："+weaponText+(player.guard?"  ｜  护盾 "+player.guardRounds+" 发":"")
+    +(player.hasGrenade?"  ｜  手雷 ×1":"")
     +(player.haste>0?"  ｜  加速中":"");
   if(ui.equipment.textContent!==equipmentText)ui.equipment.textContent=equipmentText;
 }
@@ -300,7 +316,7 @@ function changeMode(next){
   ui.pause.textContent=next==="paused"?"继续":"暂停";
   ui.restart.disabled=next==="ready";
   const copy={
-    ready:["INK ARENA","墨色擂台","每波随机刷新武器和补给，登上高台也能拾取。与五名队友连闯 "+TOTAL_WAVES+" 波，击败三位擂主。","开始战斗"],
+    ready:["INK ARENA","墨色擂台","每波随机刷新武器和补给，登上高台也能拾取。与七名队友连闯 "+TOTAL_WAVES+" 波，击败三位擂主。","开始战斗"],
     paused:["INK ARENA","战斗暂停","准备好就继续。","继续战斗"],
     won:["胜利","守擂成功",TOTAL_WAVES+" 波全胜 · 得分 "+points(score),"再战一局"],
     lost:["挑战结束","擂台失守","第 "+wave+" 波 · 得分 "+points(score),"再试一次"]
@@ -322,17 +338,18 @@ function drawRandom(list){
   return list.splice(index,1)[0];
 }
 function rollSupplies(){
-  const weapons=lootKinds.filter(kind=>supplies[kind].uses);
-  const bonuses=lootKinds.filter(kind=>!supplies[kind].uses);
+  const weapons=lootKinds.filter(kind=>kind!=="machineGun"&&supplies[kind].uses);
+  const bonuses=lootKinds.filter(kind=>kind!=="grenade"&&!supplies[kind].uses);
   const upper=drawRandom([...upperPlatforms]);
   const remaining=platforms.filter(platform=>platform!==upper);
   const zones=[...groundLootZones,upper];
-  for(let i=0;i<6;i++)zones.push(drawRandom(remaining));
+  for(let i=0;i<8;i++)zones.push(drawRandom(remaining));
 
   const kinds=[];
   while(weapons.length)kinds.push(drawRandom(weapons));
   const extraWeapons=kinds.filter(kind=>kind!=="blade");
   kinds.push(drawRandom(extraWeapons),drawRandom(extraWeapons));
+  kinds.push("machineGun","grenade");
   for(let i=0;i<3;i++)kinds.push(drawRandom(bonuses));
   return kinds.map((kind,index)=>{
     const {left,right,y}=zones[index];
@@ -341,13 +358,13 @@ function rollSupplies(){
   });
 }
 function createAllies(){
-  const offsets=[-108,-54,54,108,162];
+  const offsets=[-162,-108,-54,54,108,162,216];
   const center=clamp(player.x,33-offsets[0],W-33-offsets[offsets.length-1]);
   return offsets.map((offset,index)=>{
     const ally=fighter(center+offset,player.facing,"ally");
     ally.label=allyHealth[index].letter;
     ally.weapon="blade";ally.weaponUses=Infinity;
-    ally.pulseCooldown=3+index;ally.jumpCooldown=0;
+    ally.pulseCooldown=3+index;
     ally.y=player.y;
     ally.grounded=(platformBelow(ally)?.y??GROUND)===ally.y;
     return ally;
@@ -382,7 +399,7 @@ function spawnWave(recovered=0){
     const x=33+(W-66)*(index+1)/(enemyCount+1);
     return fighter(x,x<player.x?1:-1,kind,index*.45+.45,wave-1);
   });
-  pickups=rollSupplies();
+  pickups=[...rollSupplies(),...pickups.filter(pickup=>pickup.dropped)];
   nextWave=0;
   toastTime=recovered?2:1.6;
   const announcements=["第 "+wave+" 波",formation.length+" 名敌人"];
@@ -401,14 +418,18 @@ function tone(freq,end,duration,type="triangle",volume=.06){
 }
 function action(key){
   if(mode!=="playing")return;
-  if((key==="j"||key==="k")&&player.dash<=0){
+  if(key==="j"||key==="k"){
     const direction=Number(input("d","arrowright"))-Number(input("a","arrowleft"));
     if(direction)player.facing=direction;
   }
-  if((key==="w"||key===" "||key==="arrowup")&&player.grounded&&player.dash<=0){
+  if(player.weapon==="machineGun"&&key==="j"){
+    fireMachineGun(player);
+    return;
+  }
+  if((key==="w"||key===" "||key==="arrowup")&&player.grounded){
     jump(player);tone(260,510,.13);
   }
-  if(key==="j"&&player.impact<=0&&player.dash<=0){
+  if(key==="j"&&player.impact<=0){
     const weapon=supplies[player.weapon];
     player.swingWeapon=player.weapon;
     player.swing=.27;player.impact=weapon?.cooldown??.34;
@@ -423,9 +444,11 @@ function action(key){
     if(weapon){spendWeaponUse(player);updateHud();}
     if(struck)tone(105,43,.16,"square",.05);
   }
-  if(key==="k"&&player.dashCool<=0){
-    startDash(player);
-    tone(760,190,.16);updateHud();
+  if(key==="k"&&player.hasGrenade){
+    player.hasGrenade=false;
+    grenades.push({x:player.x,y:player.y-48,vx:player.facing*330,vy:-280,grounded:false});
+    updateHud();
+    tone(390,230,.12,"triangle",.035);
   }
   if(key==="l"&&bladeCooldown===0){
     bladeCooldown=flyingBlade.cooldown;
@@ -453,10 +476,13 @@ function makeBlade(angle,volleyHits){
   return {x:player.x,y:player.y-48,dx:Math.abs(dx)<1e-9?0:dx,dy:Math.abs(dy)<1e-9?0:dy,hitEnemies:new Set(),volleyHits};
 }
 function bladeIntersects(shot,enemy,travel){
+  return shotHitDistance(shot,enemy,travel)!==Infinity;
+}
+function shotHitDistance(shot,enemy,travel){
   const radius=15*enemy.size;
   let entry=0,exit=travel;
   if(shot.dx===0){
-    if(Math.abs(enemy.x-shot.x)>radius)return false;
+    if(Math.abs(enemy.x-shot.x)>radius)return Infinity;
   }else{
     const left=(enemy.x-radius-shot.x)/shot.dx;
     const right=(enemy.x+radius-shot.x)/shot.dx;
@@ -466,14 +492,67 @@ function bladeIntersects(shot,enemy,travel){
   const top=enemy.y-93*enemy.size;
   const bottom=enemy.y-6;
   if(shot.dy===0){
-    if(shot.y<top||shot.y>bottom)return false;
+    if(shot.y<top||shot.y>bottom)return Infinity;
   }else{
     const upper=(top-shot.y)/shot.dy;
     const lower=(bottom-shot.y)/shot.dy;
     entry=Math.max(entry,Math.min(upper,lower));
     exit=Math.min(exit,Math.max(upper,lower));
   }
-  return entry<=exit;
+  return entry<=exit?entry:Infinity;
+}
+function fireMachineGun(actor){
+  if(actor.impact>0)return;
+  const gun=supplies.machineGun;
+  const dx=actor.facing;
+  const fromPlayer=actor===player;
+  bullets.push({x:actor.x+(fromPlayer?dx*19:0),y:actor.y-48*actor.size,dx,dy:0,fromPlayer});
+  actor.impact=gun.cooldown;
+  spendWeaponUse(actor);
+  if(fromPlayer)updateHud();
+  tone(230,92,.055,"square",.025);
+}
+function advanceBullets(dt){
+  const gun=supplies.machineGun;
+  const defenders=[player,...allies];
+  bullets=bullets.filter(bullet=>{
+    const travel=gun.speed*dt;
+    let target=null,closest=Infinity;
+    for(const fighter of bullet.fromPlayer?enemies:defenders){
+      if(!fighter.hp||fighter.delay>0)continue;
+      const distance=shotHitDistance(bullet,fighter,travel);
+      if(distance<closest){target=fighter;closest=distance;}
+    }
+    if(target){
+      if(target.guard&&target.inv<=0&&target.guardRounds>1){
+        target.guardRounds--;
+        if(target===player)updateHud();
+      }else{
+        hit(target,gun.damage,bullet.dx,.45);
+      }
+      return false;
+    }
+    bullet.x+=bullet.dx*travel;
+    return bullet.x>=0&&bullet.x<=W;
+  });
+}
+function advanceGrenades(dt){
+  const blast=supplies.grenade;
+  grenades=grenades.filter(grenade=>{
+    grenade.x=clamp(grenade.x+grenade.vx*dt,10,W-10);
+    fall(grenade,dt);
+    if(!grenade.grounded)return true;
+    pulseEffects.push({x:grenade.x,y:grenade.y-12,life:blast.duration,pulse:blast});
+    shock(grenade.x,grenade.y-12,blast.color,Math.sign(grenade.vx));
+    tone(190,45,.22,"sawtooth",.07);
+    for(const enemy of enemies){
+      const dx=enemy.x-grenade.x;
+      if(enemy.hp&&enemy.delay<=0&&Math.hypot(dx,(enemy.y-grenade.y)*1.15)<=blast.radius){
+        hit(enemy,blast.damage,Math.sign(dx)||Math.sign(grenade.vx),1.65,true);
+      }
+    }
+    return false;
+  });
 }
 function updateBlade(dt){
   if(bladeCooldown>0){
@@ -529,7 +608,7 @@ function repelEnemiesWithShield(target,dir){
 function hit(target,damage,dir,knockback=1,bypassGuard=false,bypassInv=false){
   if(!target.hp||(!bypassInv&&target.inv>0))return;
   if(target.guard&&!bypassGuard){
-    target.guard=false;
+    target.guard=false;target.guardRounds=0;
     if(target.kind==="player"){
       target.inv=.55;
       repelEnemiesWithShield(target,dir);
@@ -548,6 +627,7 @@ function hit(target,damage,dir,knockback=1,bypassGuard=false,bypassInv=false){
     if(target.kind==="ally")target.inv=.28;
     if(!target.hp){
       target.dead=.34;
+      dropCarriedGear(target);
       score+=styles[target.kind].value??0;
     }
   }
@@ -560,8 +640,22 @@ function hit(target,damage,dir,knockback=1,bypassGuard=false,bypassInv=false){
 function platformBelow(fighter){
   return platforms.find(p=>fighter.x>=p.left&&fighter.x<=p.right&&p.y>=fighter.y);
 }
-function startDash(actor){
-  actor.dash=.17;actor.dashCool=1.15;actor.inv=Math.max(actor.inv,.23);actor.swing=0;
+function dropCarriedGear(fighter){
+  const floor=platformBelow(fighter);
+  const left=floor?floor.left+12:33;
+  const right=floor?floor.right-12:W-33;
+  const hasWeapon=fighter.weapon&&Number.isFinite(fighter.weaponUses)&&fighter.weaponUses>0;
+  const spread=hasWeapon&&fighter.hasGrenade;
+  const center=clamp(fighter.x,left+(spread?22:0),right-(spread?22:0));
+  const y=floor?.y??GROUND;
+  if(hasWeapon){
+    pickups.push({kind:fighter.weapon,uses:fighter.weaponUses,x:center-(spread?22:0),y,dropped:true});
+    fighter.weapon=null;fighter.weaponUses=0;
+  }
+  if(fighter.hasGrenade){
+    pickups.push({kind:"grenade",x:center+(spread?22:0),y,dropped:true});
+    fighter.hasGrenade=false;
+  }
 }
 function jump(actor){
   actor.vy=-480;
@@ -613,6 +707,8 @@ function spendWeaponUse(actor){
   if(actor.kind==="ally")updateHud();
 }
 function canLootGear(actor,pickup){
+  if(pickup.kind==="machineGun")return actor.kind!=="ally"&&!actor.weapon;
+  if(pickup.kind==="grenade")return !actor.hasGrenade;
   const item=supplies[pickup.kind];
   if(item.uses){
     if(!actor.weapon)return true;
@@ -628,13 +724,22 @@ function collectSupplies(actor=player){
   pickups=pickups.filter(pickup=>{
     if(Math.abs(actor.x-pickup.x)>26||Math.abs(actor.y-pickup.y)>25)return true;
     const item=supplies[pickup.kind];
-    if(item.uses||pickup.kind==="shield"){
+    if(item.uses||pickup.kind==="shield"||pickup.kind==="grenade"){
       if(!canLootGear(actor,pickup))return true;
       if(item.uses){
         if(tookWeapon||weaponClaimedByOtherAlly(actor,pickup))return true;
-        actor.weapon=pickup.kind;actor.weaponUses=item.uses;
+        actor.weapon=pickup.kind;actor.weaponUses=pickup.uses??item.uses;
+        if(pickup.kind==="machineGun"){
+          actor.wind=0;actor.attackTarget=null;actor.swing=0;
+        }
         actor.gearTarget=null;tookWeapon=true;
-      }else actor.guard=true;
+      }else if(pickup.kind==="grenade"){
+        actor.hasGrenade=true;
+        if(actor.gearTarget===pickup)actor.gearTarget=null;
+      }else{
+        actor.guard=true;
+        actor.guardRounds=supplies.machineGun.uses;
+      }
     }else{
       if(actor!==player)return true;
       if(pickup.kind==="heal"){
@@ -643,9 +748,6 @@ function collectSupplies(actor=player){
       }else if(pickup.kind==="haste"){
         if(player.haste>0)return true;
         player.haste=item.duration;
-      }else if(pickup.kind==="recharge"){
-        if(player.dashCool<=0)return true;
-        player.dashCool=0;
       }
     }
     shock(pickup.x,pickup.y-37,item.color,actor.facing);
@@ -716,13 +818,15 @@ function nearbyGear(actor,target){
   const needsWeapon=ally&&actor.weaponUses<=2;
   const enemyClose=target&&Math.abs(target.y-actor.y)<53;
   if(enemyClose&&Math.abs(target.x-actor.x)<(needsWeapon?45:85))return null;
-  let closest=null,bestDistance=150;
+  let closest=null,bestDistance=Infinity;
   if(ally)bestDistance=!target?Infinity:needsWeapon?440:340;
   for(const pickup of pickups){
     const height=Math.abs(pickup.y-actor.y);
-    const distance=Math.abs(pickup.x-actor.x)+(ally?height*.7:0)
+    const canClimb=ally||pickup.kind==="machineGun";
+    const distance=Math.abs(pickup.x-actor.x)+(canClimb?height*.7:0)
       -(pickup===actor.gearTarget?45:0);
-    if(distance>=bestDistance||(!ally&&height>25)||!canLootGear(actor,pickup)
+    const searchLimit=ally?Infinity:canClimb?320:150;
+    if(distance>=Math.min(searchLimit,bestDistance)||(!canClimb&&height>25)||!canLootGear(actor,pickup)
       ||weaponClaimedByOtherAlly(actor,pickup))continue;
     closest=pickup;bestDistance=distance;
   }
@@ -732,7 +836,6 @@ function advanceAllyPulse(ally,dt){
   if(!ally.hp)return;
   const previous=Math.ceil(ally.pulseCooldown);
   ally.pulseCooldown=Math.max(0,ally.pulseCooldown-dt);
-  ally.jumpCooldown=Math.max(0,ally.jumpCooldown-dt);
   if(ally.pulseCooldown===0){
     const targets=enemies.filter(enemy=>enemy.hp&&enemy.delay<=0
       &&Math.hypot(enemy.x-ally.x,(enemy.y-ally.y)*1.15)<=allyPulse.radius);
@@ -750,25 +853,6 @@ function advanceAllyPulse(ally,dt){
     }
   }
   if(Math.ceil(ally.pulseCooldown)!==previous)updateHud();
-}
-function dodgeAlly(ally,enemies){
-  if(ally.dash>0)return;
-  const threat=enemies.find(enemy=>{
-    if(!enemy.hp||enemy.delay>0||enemy.attackTarget!==ally||enemy.wind<=0||enemy.wind>.32)return false;
-    const dx=ally.x-enemy.x;
-    const range=supplies[enemy.weapon]?.range??styles[enemy.kind].range;
-    return Math.abs(dx)<=range+20&&dx*enemy.facing>=-10&&Math.abs(ally.y-enemy.y)<53;
-  });
-  if(!threat)return;
-  if(ally.dashCool<=0&&threat.wind<=.2){
-    const away=Math.sign(ally.x-threat.x)||-threat.facing;
-    const wall=away>0?W-30:30;
-    ally.facing=Math.abs(ally.x-wall)>=70?away:-away;
-    ally.wind=0;ally.attackTarget=null;
-    startDash(ally);
-  }else if(ally.dashCool>0&&ally.grounded&&ally.jumpCooldown===0){
-    jump(ally);ally.jumpCooldown=1.3;
-  }
 }
 function moveAllyToSafety(ally,x,dt){
   const step=ally.speed*ALLY_ESCAPE_SPEED_FACTOR*dt;
@@ -810,7 +894,7 @@ function avoidAllyHazards(ally,dt){
   if(!wheelThreat)ally.rollerRefuge=null;
   if(!nearStrike&&!(strike&&ally.evadedStrike===strike)&&!wheelThreat)return false;
 
-  ally.wind=0;ally.attackTarget=null;ally.dash=0;
+  ally.wind=0;ally.attackTarget=null;
   if(nearStrike){
     const clearance=storm.radius+12;
     const exits=[strike.x-clearance,strike.x+clearance].filter(x=>x>=30&&x<=W-30);
@@ -847,7 +931,6 @@ function settleFighter(actor,dt){
     const inward=Math.sign(edge-actor.x);
     actor.facing=inward;
     actor.push=inward*EDGE_BOUNCE_SPEED;
-    actor.dash=0;
     actor.jumpTarget=null;
     shock(edge,actor.y-35,actor.color,inward);
   }
@@ -863,18 +946,22 @@ function updateFighterAI(actor,targets,teammates,dt){
     return;
   }
   collectSupplies(actor);
-  if(actor.kind==="ally")dodgeAlly(actor,targets);
   const meta=styles[actor.kind],weapon=supplies[actor.weapon],range=weapon?.range??meta.range;
   const target=actor.wind>0?actor.attackTarget:nearestTarget(actor,targets);
   const delta=target?target.x-actor.x:0;
   const dir=Math.sign(delta)||actor.facing;
-  const gear=actor.wind>0||actor.dash>0?null:nearbyGear(actor,target);
+  const hasGun=actor.weapon==="machineGun";
+  const canShoot=hasGun&&target&&shotHitDistance(
+    {x:actor.x,y:actor.y-48*actor.size,dx:dir,dy:0},target,range
+  )!==Infinity;
+  const gear=actor.wind>0?null:nearbyGear(actor,target);
   if(actor.kind==="ally"){
     if(gear!==actor.gearTarget&&actor.grounded)actor.jumpTarget=null;
     actor.gearTarget=gear;
   }
-  if(actor.dash>0){
-    actor.x+=actor.facing*DASH_SPEED*dt;actor.run=0;
+  if(canShoot){
+    actor.facing=dir;actor.run=0;
+    fireMachineGun(actor);
   }else if(actor.wind>0){
     actor.wind-=dt;
     if(actor.wind<=0){
@@ -888,7 +975,7 @@ function updateFighterAI(actor,targets,teammates,dt){
       if(weapon)spendWeaponUse(actor);
     }
   }else if(gear){
-    if(actor.kind!=="ally"||!followPlatforms(actor,gear,dt,25)){
+    if((actor.kind!=="ally"&&gear.kind!=="machineGun")||!followPlatforms(actor,gear,dt,25)){
       const offset=gear.x-actor.x;
       actor.facing=Math.sign(offset)||actor.facing;
       actor.x+=clamp(offset,-actor.speed*dt,actor.speed*dt);actor.run+=dt*10;
@@ -900,13 +987,13 @@ function updateFighterAI(actor,targets,teammates,dt){
     const footing=actor.grounded?platformBelow(actor):null;
     const retreat=actor.x-dir*30;
     const canRetreat=!footing||(retreat>=footing.left&&retreat<=footing.right);
-    if(Math.abs(delta)>range){
+    if(Math.abs(delta)>(hasGun?55:range)){
       actor.x+=dir*actor.speed*dt;actor.run+=dt*10;
     }else if(Math.abs(delta)<23&&canRetreat){
       actor.x-=dir*actor.speed*.58*dt;actor.run+=dt*7;
     }else{
       actor.run=0;
-      if(actor.cool<=0&&Math.abs(actor.y-target.y)<53){
+      if(!hasGun&&actor.cool<=0&&Math.abs(actor.y-target.y)<53){
         actor.wind=meta.windup;actor.attackTarget=target;
         tone(225,280,.09,"triangle",.025);
       }
@@ -984,20 +1071,20 @@ function update(dt){
     player.haste=Math.max(0,player.haste-dt);
     if(player.haste===0)updateHud();
   }
-  const wasCooling=player.dashCool>0;
   for(const f of [player,...allies,...enemies]){
-    for(const timer of ["swing","cool","inv","flash","dash","dashCool","impact","delay","dead"])f[timer]=Math.max(0,f[timer]-dt);
+    for(const timer of ["swing","cool","inv","flash","impact","delay","dead"])f[timer]=Math.max(0,f[timer]-dt);
     f.x+=f.push*dt;f.push*=Math.pow(.009,dt);
   }
-  if(wasCooling&&player.dashCool<=0)updateHud();
   const direction=Number(input("d","arrowright"))-Number(input("a","arrowleft"));
-  if(player.dash>0)player.x+=player.facing*DASH_SPEED*dt;
-  else if(direction){
+  if(direction){
     player.facing=direction;player.x+=direction*(player.haste>0?405:270)*dt;
   }
   settleFighter(player,dt);
   player.run=direction&&player.grounded?player.run+dt*14:0;
   collectSupplies();
+  if(player.weapon==="machineGun"&&input("j"))fireMachineGun(player);
+  advanceBullets(dt);
+  advanceGrenades(dt);
   updateBlade(dt);
   advanceBladeVolley(dt);
   for(const pulse of pulseEffects)pulse.life-=dt;
@@ -1119,6 +1206,12 @@ function drawItemIcon(kind,color){
   }else if(kind==="gloves"){
     ctx.fillRect(-10,-3,9,10);ctx.fillRect(2,-7,9,10);
     limb([[-8,-5],[-4,-5]],3,color);limb([[4,-9],[8,-9]],3,color);
+  }else if(kind==="machineGun"){
+    ctx.fillRect(-10,-5,14,7);ctx.fillRect(4,-4,7,3);
+    limb([[-4,1],[-6,8]],4,color);
+  }else if(kind==="grenade"){
+    ctx.beginPath();ctx.arc(0,3,7,0,Math.PI*2);ctx.fill();
+    limb([[0,-4],[2,-8],[6,-8]],3,color);
   }else if(kind==="heal"){
     ctx.fillRect(-9,-3,18,6);ctx.fillRect(-3,-9,6,18);
   }else if(kind==="shield"){
@@ -1127,10 +1220,6 @@ function drawItemIcon(kind,color){
   }else if(kind==="haste"){
     limb([[-9,-6],[-2,0],[-9,6]],3,color);
     limb([[1,-6],[8,0],[1,6]],3,color);
-  }else if(kind==="recharge"){
-    ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(8,0);ctx.lineTo(0,10);
-    ctx.lineTo(-8,0);ctx.closePath();ctx.fill();
-    limb([[0,-7],[3,0],[0,7]],1.5,"#171222");
   }
 }
 function drawPickups(time){
@@ -1143,7 +1232,8 @@ function drawPickups(time){
     ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.stroke();
     drawItemIcon(item.kind,color);
     ctx.textAlign="center";ctx.font="700 16px sans-serif";ctx.fillStyle=color;
-    ctx.fillText(name,0,-23);
+    const label=item.uses===undefined?name:name+" · "+item.uses+(item.kind==="machineGun"?" 发":" 次");
+    ctx.fillText(label,0,-23);
     ctx.restore();
   }
 }
@@ -1160,8 +1250,8 @@ function drawFighter(f,time){
   const breathe=mode==="playing"?Math.sin(time*5+f.x)*1.2:0;
   const hip=-33+breathe, shoulder=-60+breathe;
   const tint=f.flash?"#fff6ff":f.color;
-  const attack=f.swing>0, wind=f.wind>0, dash=f.dash>0;
-  const front=attack?45:wind?-24:dash?23:13-step*13;
+  const attack=f.swing>0, wind=f.wind>0;
+  const front=attack?45:wind?-24:13-step*13;
   const handY=attack?-54:wind?-52:-44+step*4;
   if(wind){
     ctx.strokeStyle=tint;ctx.lineWidth=2;ctx.globalAlpha*=.7;
@@ -1169,13 +1259,6 @@ function drawFighter(f,time){
     ctx.fillStyle=tint;ctx.font="900 21px sans-serif";ctx.fillText("!",-3,-102);
   }
   ctx.lineJoin="round";ctx.lineCap="round";
-  if(dash){
-    for(let i=0;i<3;i++){
-      ctx.globalAlpha=.52-i*.13;
-      limb([[-13,-60+i*12],[-54-i*8,-60+i*12]],3,tint);
-    }
-    ctx.globalAlpha=1;
-  }
   if(attack){
     const weapon=supplies[f.swingWeapon];
     ctx.save();ctx.globalAlpha=clamp(f.swing*3,0,.7);ctx.strokeStyle=weapon?.color??tint;ctx.lineWidth=5;
@@ -1262,6 +1345,13 @@ function render(time){
   ctx.drawImage(background,0,0);
   drawPlatforms();
   drawPickups(time);
+  for(const grenade of grenades){
+    ctx.save();ctx.translate(grenade.x,grenade.y-8);
+    drawItemIcon("grenade",supplies.grenade.color);ctx.restore();
+  }
+  for(const bullet of bullets){
+    limb([[bullet.x-bullet.dx*13,bullet.y],[bullet.x,bullet.y]],3,supplies.machineGun.color);
+  }
   for(const shot of bladeShots){
     ctx.save();
     ctx.translate(shot.x,shot.y);
@@ -1302,5 +1392,6 @@ function frame(now){
 }
 reset();changeMode("ready");requestAnimationFrame(frame);
 </script>
-</body>
-</html>
+
+
+</body></html>
