@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10101a">
+<title>小人大战 · 墨色擂台</title>
+<style>
+:root{color-scheme:dark;--base:#10101a;--panel:#171722;--line:#2b2a3b;--text:#f5f2ff;--dim:#aaa7bf;--lime:#dbfc85;--purple:#ba9cfa;--pink:#ff8eac;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#211a32 0,transparent 65%),var(--base);color:var(--text)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--lime);outline-offset:4px}button:disabled{opacity:.45;cursor:default}
+.shell{max-width:1280px;margin:auto;padding:28px clamp(14px,4.5vw,65px) 22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:23px}
+.brand,.actions{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;display:grid;place-items:center;background:var(--lime);color:#12151a;border-radius:12px;font-size:26px;font-weight:900}.brand strong{font-size:19px;letter-spacing:.07em}.brand small{display:block;margin-top:2px;color:var(--purple);font:700 10px ui-monospace,monospace;letter-spacing:.19em}
+.icon{border:1px solid var(--line);border-radius:9px;background:#1b1929;padding:8px 11px;font-size:13px}.icon:hover:not(:disabled){border-color:var(--purple)}
+.cabinet{border:1px solid #3a324d;background:#13121e;border-radius:19px;overflow:hidden;box-shadow:0 26px 90px #08070f87}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.label{font-size:12px;color:var(--dim);font-weight:650}.health{display:flex;align-items:center;gap:9px;margin-top:6px}.health span{font:700 12px ui-monospace,monospace;white-space:nowrap;color:var(--lime)}progress{appearance:none;width:min(100%,205px);height:8px;border:0;overflow:hidden;border-radius:8px;background:#373544}progress::-webkit-progress-bar{background:#373544}progress::-webkit-progress-value{background:var(--lime);border-radius:8px}progress::-moz-progress-bar{background:var(--lime)}
+.waves{text-align:center;white-space:nowrap}.waves output{display:block;margin-top:3px;color:var(--purple);font:800 19px ui-monospace,monospace;letter-spacing:.12em}.score{text-align:right}.score output{display:block;color:#f2eaff;font:800 20px ui-monospace,monospace;margin-top:3px}
+.stage{position:relative;aspect-ratio:2.04;min-height:290px;overflow:hidden;background:#191427;isolation:isolate}canvas{width:100%;height:100%;display:block}
+.overlay{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:14px;background:radial-gradient(ellipse at center,#1710249e 0,#17102426 75%)}[hidden]{display:none!important}
+.card{min-width:min(360px,92%);padding:24px 28px 23px;background:#161321eb;border:1px solid #6b557f;border-radius:15px;box-shadow:0 15px 85px #090712a0, inset 0 1px #b89ffc20;backdrop-filter:blur(8px)}
+.eyebrow{color:var(--purple);font:800 11px ui-monospace,monospace;letter-spacing:.28em}.card h1{font-size:clamp(35px,7vw,72px);line-height:1.05;letter-spacing:.08em;margin:10px 0 8px;font-weight:950;text-shadow:3px 3px #644b81}.card p{font-size:14px;color:#c6bfd6;margin:0 0 19px}.primary{color:#171b10;background:var(--lime);border:0;border-radius:8px;min-width:154px;padding:11px 20px;font-weight:850;box-shadow:0 4px #92ab52}.primary:hover{background:#edffba}.primary:active{transform:translateY(2px);box-shadow:0 2px #92ab52}
+.toast{position:absolute;z-index:1;inset:16px 0 auto;text-align:center;pointer-events:none;color:#e6d8ff;font-size:clamp(17px,3vw,27px);font-weight:850;text-shadow:0 2px 6px #0b0614}
+.hazard-notice{position:absolute;z-index:1;inset:auto 9px 9px;text-align:center;pointer-events:none;color:#ffe2a7;font-weight:750;font-size:clamp(12px,2.4vw,17px);text-shadow:0 2px 6px #0b0614}
+.controls{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:13px 22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}.hint{display:flex;align-items:center;gap:6px;white-space:nowrap}.hint:first-child{margin-right:3px}.controls .dash{margin-left:auto}.ready{color:var(--lime)}kbd{display:inline-grid;place-items:center;min-width:23px;padding:3px 5px;border:1px solid #484256;border-bottom-width:2px;border-radius:5px;background:#242032;color:#efe9fd;font:700 11px ui-monospace,monospace}.footer{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--dim);font-size:12px;padding:13px 3px}.footer strong{color:var(--lime);font:700 13px ui-monospace,monospace}
+.touch{display:none;justify-content:space-between;padding:10px;gap:10px;border-top:1px solid var(--line);touch-action:none}.touch div{display:flex;gap:6px}.touch button{height:49px;min-width:46px;padding:0 7px;border:1px solid #584b6f;border-radius:8px;background:#272137;font-weight:750;font-size:14px;touch-action:none;user-select:none}.touch button[data-key=j]{background:var(--lime);color:#16190f}
+@media(pointer:coarse),(max-width:650px){.touch{display:flex}.controls{display:none}.stage{min-height:255px}.hud{padding:11px 11px;gap:10px}.top{margin-bottom:13px}.shell{padding-top:15px}.card{padding:17px 14px 19px}.card p{font-size:13px}.actions{gap:5px}.icon{padding:7px}.mark{width:34px;height:34px;font-size:21px}.brand{gap:7px}}
+.touch button[data-key=l]{background:#563126;color:#ffd2a5;min-width:51px}
+@media(max-width:370px){.touch div{gap:4px}.touch button{min-width:37px;padding-inline:4px}}
+.ally-health{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.ally-card{min-width:0;padding:7px 9px;background:#191b27;border:1px solid #30364b;border-radius:7px}
+.ally-card-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 6px;color:#d6ecf5;font-size:12px}
+.ally-card-header output{color:#9be7ed;font:700 11px ui-monospace,monospace;white-space:nowrap}
+.ally-card progress{display:block;width:100%;height:5px;margin-top:5px;background:#30364b}
+.ally-card progress::-webkit-progress-value{background:#79e8f2}
+.ally-card progress::-moz-progress-bar{background:#79e8f2}
+.ally-card.down .ally-card-header output{color:#ff9eab}
+.ally-weapon,.ally-pulse{display:block;margin-top:5px;font-size:12px;line-height:1.45}
+.ally-weapon{color:#d2c4e7}.ally-pulse{color:#8feff5}
+.instructions{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13px;line-height:1.55}
+.instructions h2{margin:0 0 8px;font-size:15px}
+.instruction-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;margin:0}
+.instruction-keys div{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.instruction-keys dd{margin:0;color:var(--purple)}
+.instructions p{margin:8px 0 0;color:var(--dim)}
+@media(max-width:700px){.ally-health{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){.ally-health{padding-inline:8px;gap:5px}.ally-card{padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">✦</span><div><strong>小人大战</strong><small>INK ARENA</small></div></div>
+  <div class="actions"><button class="icon" id="sound" type="button" aria-pressed="false">音效关</button><button class="icon" id="pause" type="button" disabled>暂停</button><button class="icon" id="restart" type="button" disabled>重开</button></div>
+</header>
+<section class="cabinet" aria-label="墨色擂台">
+  <div class="hud">
+    <div><div class="label">生命</div><div class="health"><progress id="health" max="900" value="900" aria-label="生命值"></progress><span id="hp">900 / 900</span></div></div>
+    <div class="waves"><span class="label">波次</span><output id="wave">1 / 50</output></div>
+    <div class="score"><span class="label">得分</span><output id="score">0000</output></div>
+  </div>
+  <div class="stage">
+    <canvas width="1080" height="528" aria-label="火柴人对战画面">请使用支持 Canvas 的浏览器。</canvas>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="hazard-notice" id="hazardNotice" aria-live="polite" hidden></div>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <span class="eyebrow" id="eyebrow">INK ARENA</span>
+        <h1 id="title">墨色擂台</h1>
+        <p id="description">每波随机刷新武器和补给，登上高台也能拾取。<br>与五名队友连闯 50 波，击败三位擂主。</p>
+        <button class="primary" id="start" type="button">开始战斗</button>
+      </div>
+    </div>
+  </div>
+  <div class="controls" aria-label="键盘操作">
+    <span class="hint"><kbd>A</kbd><kbd>D</kbd> 或 <kbd>←</kbd><kbd>→</kbd> 移动</span>
+    <span class="hint"><kbd>W</kbd> 或 <kbd>空格</kbd> 跳跃</span>
+    <span class="hint"><kbd>J</kbd> 攻击</span>
+    <span class="hint"><kbd>K</kbd> 闪避</span>
+    <span class="hint"><kbd>L</kbd> 火弦标五连发 <span id="bladeStatus" class="ready">就绪</span></span>
+    <span class="hint"><kbd>P</kbd> 暂停</span>
+    <span class="dash ready" id="dashStatus">闪避就绪</span>
+  </div>
+  <div class="touch" aria-label="触屏操作">
+    <div><button type="button" data-key="a" aria-label="向左">◀</button><button type="button" data-key="d" aria-label="向右">▶</button></div>
+    <div><button type="button" data-key="w">跳跃</button><button type="button" data-key="j">攻击</button><button type="button" data-key="k" id="touchDash">闪避</button><button type="button" data-key="l" id="touchBlade" aria-label="释放火弦标五连发" disabled>火弦标</button></div>
+  </div>
+  <div class="ally-health" role="group" aria-label="队友血量">
+    <div class="ally-card" id="ally-card-A">
+      <div class="ally-card-header"><span>队友A</span><output id="ally-hp-A">800 / 800</output></div>
+      <progress id="ally-bar-A" aria-label="队友A血量" value="800" max="800"></progress>
+      <span class="ally-weapon" id="ally-weapon-A">能量刃 · 无限</span>
+      <span class="ally-pulse" id="ally-pulse-A">电磁波 · 3 秒</span>
+    </div>
+    <div class="ally-card" id="ally-card-B">
+      <div class="ally-card-header"><span>队友B</span><output id="ally-hp-B">800 / 800</output></div>
+      <progress id="ally-bar-B" aria-label="队友B血量" value="800" max="800"></progress>
+      <span class="ally-weapon" id="ally-weapon-B">能量刃 · 无限</span>
+      <span class="ally-pulse" id="ally-pulse-B">电磁波 · 4 秒</span>
+    </div>
+    <div class="ally-card" id="ally-card-C">
+      <div class="ally-card-header"><span>队友C</span><output id="ally-hp-C">800 / 800</output></div>
+      <progress id="ally-bar-C" aria-label="队友C血量" value="800" max="800"></progress>
+      <span class="ally-weapon" id="ally-weapon-C">能量刃 · 无限</span>
+      <span class="ally-pulse" id="ally-pulse-C">电磁波 · 5 秒</span>
+    </div>
+    <div class="ally-card" id="ally-card-D">
+      <div class="ally-card-header"><span>队友D</span><output id="ally-hp-D">800 / 800</output></div>
+      <progress id="ally-bar-D" aria-label="队友D血量" value="800" max="800"></progress>
+      <span class="ally-weapon" id="ally-weapon-D">能量刃 · 无限</span>
+      <span class="ally-pulse" id="ally-pulse-D">电磁波 · 6 秒</span>
+    </div>
+    <div class="ally-card" id="ally-card-E">
+      <div class="ally-card-header"><span>队友E</span><output id="ally-hp-E">800 / 800</output></div>
+      <progress id="ally-bar-E" aria-label="队友E血量" value="800" max="800"></progress>
+      <span class="ally-weapon" id="ally-weapon-E">能量刃 · 无限</span>
+      <span class="ally-pulse" id="ally-pulse-E">电磁波 · 7 秒</span>
+    </div>
+  </div>
+</section>
+<footer class="footer"><span id="equipment" aria-live="polite">武器：空手</span><span>队友 <strong id="allyCount">5 / 5</strong></span><span>最高分 <strong id="best">0000</strong></span></footer>
+<section class="instructions" aria-labelledby="instructions-heading">
+  <h2 id="instructions-heading">操作说明</h2>
+  <dl class="instruction-keys">
+    <div><dt>左右移动</dt><dd>A / D 或 ← / →</dd></div>
+    <div><dt>跳跃</dt><dd>W、↑ 或空格</dd></div>
+    <div><dt>攻击</dt><dd>J</dd></div>
+    <div><dt>闪避</dt><dd>K</dd></div>
+    <div><dt>火弦标五连发</dt><dd>L</dd></div>
+    <div><dt>暂停 / 继续</dt><dd>P 或 Esc</dd></div>
+  </dl>
+  <p>空手普攻每次命中造成 60 点伤害。手机可用画面下方的触屏按钮。靠近道具即可拾取，空手时可拾取武器。</p>
+  <p>玩家的护盾挡住一次攻击后会消耗，并弹开附近的敌人。</p>
+  <p>角色在空中碰到擂台的左右边缘时会弹回场内。</p>
+  <p>每波刷新 6 把武器。队友会分头搜寻地面和高台上的武器，手里的武器快用完时会优先找下一把。</p>
+  <p>队友会自己跳上平台追敌、找武器，遇到攻击也会主动闪避，并自动释放电磁波，对近处的敌人造成 700 点伤害并击退，冷却 10 秒。</p>
+  <p>随机闪电会先标出落点，命中造成 300 点伤害。滚轮从擂台一侧横扫，命中造成 500 点伤害。看到警告就跳到中层或更高的平台。两种机关都会伤到双方。队友会自己撤出闪电落区、跳上高台躲滚轮。</p>
+</section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const W = 1080, H = 528, GROUND = 420, DASH_SPEED = 790;
+const EDGE_BOUNCE_SPEED = 760;
+const PLAYER_MAX_HP = 900;
+const PLAYER_UNARMED_DAMAGE = 60;
+const storm={damage:300,radius:42,warning:.95,flash:.28};
+const roller={damage:500,safeHeight:315,radius:(GROUND-315)/2,speed:320,warning:2.7};
+const ALLY_ESCAPE_SPEED_FACTOR=1.65;
+const LIME = "#dbfc85", PINK = "#ff8eac";
+const allyPulse={damage:700,radius:145,cooldown:10,duration:.4,color:"#8feff5"};
+const shieldPulse={radius:130,duration:.32,push:550,lift:235,color:"#b89cfa"};
+const flyingBlade={cooldown:5,speed:1150,count:48,volleys:5,interval:.2,damage:150,armoredHitsPerVolley:1,color:"#ff793c"};
+// Platforms only stop a fighter who is descending onto the top.
+const leftPlatform={left:250,right:397,y:362};
+const rightPlatform={left:683,right:830,y:362};
+const centerPlatform={left:434,right:646,y:306,approaches:[leftPlatform,rightPlatform]};
+const leftOuter={left:86,right:216,y:371};
+const rightOuter={left:864,right:994,y:371};
+const leftStep={left:95,right:230,y:315,approaches:[leftOuter]};
+const rightStep={left:850,right:985,y:315,approaches:[rightOuter]};
+const leftHigh={left:322,right:468,y:250,approaches:[centerPlatform]};
+const rightHigh={left:612,right:758,y:250,approaches:[centerPlatform]};
+const summit={left:430,right:650,y:195,approaches:[leftHigh,rightHigh]};
+const upperPlatforms=[summit,leftHigh,rightHigh];
+// Highest surfaces first so a descending fighter lands on the first surface crossed.
+const platforms = [
+  ...upperPlatforms,
+  {left:174,right:294,y:258,approaches:[leftStep]},
+  {left:786,right:906,y:258,approaches:[rightStep]},
+  centerPlatform,leftStep,rightStep,leftPlatform,rightPlatform,leftOuter,rightOuter
+];
+const supplies = {
+  blade:{name:"能量刃",color:"#8ff9ee",uses:5,damage:34,range:142,cooldown:.34},
+  hammer:{name:"星锤",color:"#ffcf8e",uses:3,damage:50,range:114,cooldown:.47},
+  spear:{name:"光矛",color:"#8dc9ff",uses:4,damage:29,range:184,cooldown:.4},
+  gloves:{name:"疾风拳套",color:"#ff9fc9",uses:7,damage:26,range:88,cooldown:.21},
+  heal:{name:"回血包",color:LIME},
+  shield:{name:"护盾",color:shieldPulse.color},
+  haste:{name:"加速药剂",color:"#ffd97d",duration:6},
+  recharge:{name:"充能晶体",color:"#8bebf7"}
+};
+const groundLootZones = [{left:62,right:225,y:GROUND},{left:855,right:1018,y:GROUND}];
+const lootKinds = Object.keys(supplies);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const held = new Set();
+const touchKeys = new Map();
+const ui = Object.fromEntries(["health","hp","wave","score","toast","hazardNotice","overlay","eyebrow","title","description","start","best","pause","restart","sound","dashStatus","touchDash","equipment","allyCount","bladeStatus","touchBlade"].map(id => [id,el(id)]));
+const allyHealth = ["A","B","C","D","E"].map(letter=>({
+  letter,card:el("ally-card-"+letter),value:el("ally-hp-"+letter),bar:el("ally-bar-"+letter),weaponStatus:el("ally-weapon-"+letter),pulseStatus:el("ally-pulse-"+letter)
+}));
+const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
+const points = n => String(n).padStart(4,"0");
+let mode="ready", player, enemies, allies, effects, wave, score, best=0, nextWave=0, toastTime=0, shake=0, sound=false, audio;
+let pickups=[],pulseEffects=[];
+let lightning,rollingWheel,lightningWait,rollerWait;
+let bladeShots=[], bladeCooldown=0;
+let bladeVolleysLeft=0, bladeVolleyWait=0;
+try { best = Number(localStorage.getItem("ink-arena-best")) || 0; } catch {}
+const TOTAL_WAVES = 50;
+const MIN_WAVE_ENEMIES = 11;
+const waveFormations = [
+  ["scout","scout"],
+  ["scout","heavy"],
+  ["scout","heavy","scout"],
+  ["scout","heavy","heavy"],
+  ["scout","heavy","scout","heavy"],
+  ["scout","boss","heavy","scout"],
+  ["scout","boss","heavy","scout"],
+  ["scout","boss","heavy","heavy"],
+  ["scout","boss","heavy","heavy","scout"],
+  ["scout","boss","heavy","boss","scout"],
+  ["heavy","boss","heavy","boss","scout"],
+  ["heavy","boss","heavy","boss","scout"],
+  ["heavy","boss","heavy","boss","scout"],
+  ["heavy","boss","heavy","boss","scout"],
+  ["heavy","boss","heavy","boss","heavy"],
+  ["heavy","boss","heavy","boss","heavy"],
+  ["heavy","boss","heavy","boss","heavy"],
+  ["heavy","boss","heavy","boss","heavy"],
+  ["heavy","boss","heavy","boss","heavy"],
+  ["heavy","boss","boss","boss","heavy"]
+];
+const styles = {
+  scout:{hp:500,speed:113,range:49,damage:11,windup:.4,size:1,color:PINK,value:100},
+  heavy:{hp:650,speed:81,range:62,damage:17,windup:.62,size:1.15,color:"#e3acff",value:160},
+  ally:{hp:800,speed:132,range:55,damage:15,windup:.34,size:.94,color:"#79e8f2"},
+  boss:{hp:1300,speed:98,range:77,damage:24,windup:.72,size:1.33,color:"#ffae72",value:350}
+};
+function fighter(x,facing,kind,delay=0,difficulty=0){
+  const meta = styles[kind];
+  const hp = (meta?.hp ?? PLAYER_MAX_HP)+(meta&&kind!=="boss"?difficulty*6:0);
+  return {x,y:GROUND,vy:0,grounded:true,facing,kind,hp,max:hp,size:meta?.size??1,delay,
+    speed:meta ? meta.speed+difficulty*1.5 : 0,damage:meta ? meta.damage+difficulty : 0,
+    weapon:null,weaponUses:0,guard:false,swingWeapon:null,
+    color:meta?.color??LIME,run:0,swing:0,wind:0,cool:.45,inv:0,flash:0,dash:0,dashCool:0,impact:0,push:0,dead:0};
+}
+function reset(){
+  player=fighter(300,1,"player");
+  player.haste=0;
+  allies=createAllies();
+  enemies=[fighter(760,-1,"scout"),fighter(895,-1,"heavy")];
+  effects=[];wave=1;score=0;nextWave=0;shake=0;toastTime=0;ui.toast.textContent="";
+  pickups=[];pulseEffects=[];
+  lightning=null;rollingWheel=null;
+  lightningWait=5+Math.random()*3;rollerWait=9+Math.random()*4;
+  ui.hazardNotice.textContent="";ui.hazardNotice.hidden=true;
+  bladeShots=[];bladeCooldown=0;
+  bladeVolleysLeft=0;bladeVolleyWait=0;
+  updateHud();
+}
+function updateHud(){
+  ui.health.max=player.max;
+  ui.health.value=player.hp;
+  ui.hp.textContent=player.hp+" / "+player.max;
+  ui.score.textContent=points(score);
+  ui.wave.textContent=wave+" / "+TOTAL_WAVES;
+  ui.best.textContent=points(best);
+  ui.allyCount.textContent=allies.filter(ally=>ally.hp>0).length+" / "+allies.length;
+  allyHealth.forEach(({card,value,bar,weaponStatus,pulseStatus},index)=>{
+    const ally=allies[index];
+    const uses=ally.weaponUses===Infinity?"无限":ally.weaponUses+" 次";
+    const equipment=!ally.hp?"已倒下":ally.weapon?supplies[ally.weapon].name+" · "+uses:"徒手";
+    if(weaponStatus.textContent!==equipment)weaponStatus.textContent=equipment;
+    const remaining=Math.ceil(ally.pulseCooldown);
+    const pulse=!ally.hp?"电磁波 · 停用":remaining?"电磁波 · "+remaining+" 秒":"电磁波 · 就绪";
+    if(pulseStatus.textContent!==pulse)pulseStatus.textContent=pulse;
+    const health=ally.hp+" / "+ally.max;
+    if(value.textContent===health)return;
+    value.textContent=health;
+    bar.max=ally.max;bar.value=ally.hp;
+    card.classList.toggle("down",ally.hp===0);
+  });
+  const ready=player.dashCool<=0;
+  ui.dashStatus.textContent=ready?"闪避就绪":"闪避冷却";
+  ui.dashStatus.classList.toggle("ready",ready);
+  ui.touchDash.disabled=!ready&&mode==="playing";
+  const weaponText=player.weapon ? supplies[player.weapon].name+" · "+player.weaponUses+" 次" : "空手";
+  const equipmentText="武器："+weaponText+(player.guard?"  ｜  护盾已装备":"")
+    +(player.haste>0?"  ｜  加速中":"");
+  if(ui.equipment.textContent!==equipmentText)ui.equipment.textContent=equipmentText;
+}
+function updateBladeHud(){
+  const remaining=Math.ceil(bladeCooldown);
+  ui.bladeStatus.textContent=remaining?remaining+" 秒":"就绪";
+  ui.bladeStatus.classList.toggle("ready",remaining===0);
+  ui.touchBlade.textContent=remaining?remaining+" 秒":"火弦标";
+  ui.touchBlade.disabled=mode!=="playing"||remaining>0;
+}
+function changeMode(next){
+  mode=next;held.clear();touchKeys.clear();
+  updateHud();
+  updateBladeHud();
+  ui.overlay.hidden=next==="playing";
+  ui.pause.disabled=next==="ready"||next==="won"||next==="lost";
+  ui.pause.textContent=next==="paused"?"继续":"暂停";
+  ui.restart.disabled=next==="ready";
+  const copy={
+    ready:["INK ARENA","墨色擂台","每波随机刷新武器和补给，登上高台也能拾取。与五名队友连闯 "+TOTAL_WAVES+" 波，击败三位擂主。","开始战斗"],
+    paused:["INK ARENA","战斗暂停","准备好就继续。","继续战斗"],
+    won:["胜利","守擂成功",TOTAL_WAVES+" 波全胜 · 得分 "+points(score),"再战一局"],
+    lost:["挑战结束","擂台失守","第 "+wave+" 波 · 得分 "+points(score),"再试一次"]
+  }[next];
+  if(copy){
+    [ui.eyebrow.textContent,ui.title.textContent,ui.description.textContent,ui.start.textContent]=copy;
+    if(next!=="ready")ui.start.focus({preventScroll:true});
+  }else if([ui.start,ui.restart,ui.pause].includes(document.activeElement)){
+    document.activeElement.blur();
+  }
+}
+function begin(){reset();changeMode("playing");spawnWave();}
+function togglePause(){
+  if(mode==="playing")changeMode("paused");
+  else if(mode==="paused")changeMode("playing");
+}
+function drawRandom(list){
+  const index=Math.floor(Math.random()*list.length);
+  return list.splice(index,1)[0];
+}
+function rollSupplies(){
+  const weapons=lootKinds.filter(kind=>supplies[kind].uses);
+  const bonuses=lootKinds.filter(kind=>!supplies[kind].uses);
+  const upper=drawRandom([...upperPlatforms]);
+  const remaining=platforms.filter(platform=>platform!==upper);
+  const zones=[...groundLootZones,upper];
+  for(let i=0;i<6;i++)zones.push(drawRandom(remaining));
+
+  const kinds=[];
+  while(weapons.length)kinds.push(drawRandom(weapons));
+  const extraWeapons=kinds.filter(kind=>kind!=="blade");
+  kinds.push(drawRandom(extraWeapons),drawRandom(extraWeapons));
+  for(let i=0;i<3;i++)kinds.push(drawRandom(bonuses));
+  return kinds.map((kind,index)=>{
+    const {left,right,y}=zones[index];
+    const x=Math.round(left+28+Math.random()*(right-left-56));
+    return {kind,x,y};
+  });
+}
+function createAllies(){
+  const offsets=[-108,-54,54,108,162];
+  const center=clamp(player.x,33-offsets[0],W-33-offsets[offsets.length-1]);
+  return offsets.map((offset,index)=>{
+    const ally=fighter(center+offset,player.facing,"ally");
+    ally.label=allyHealth[index].letter;
+    ally.weapon="blade";ally.weaponUses=Infinity;
+    ally.pulseCooldown=3+index;ally.jumpCooldown=0;
+    ally.y=player.y;
+    ally.grounded=(platformBelow(ally)?.y??GROUND)===ally.y;
+    return ally;
+  });
+}
+function enemyFormation(round){
+  if(round<=waveFormations.length){
+    const extraEnemies=round<=5?["scout","scout"]:round<=14?["scout","heavy"]:["heavy","heavy"];
+    return [...waveFormations[round-1],...extraEnemies];
+  }
+  const lateWave=round-waveFormations.length-1;
+  // Every five waves add one enemy, then replace scouts with heavy units one wave at a time.
+  const soldiers=5+Math.floor(lateWave/5);
+  const scouts=4-lateWave%5;
+  return [
+    "boss",
+    ...Array(scouts).fill("scout"),
+    "boss",
+    ...Array(soldiers-scouts).fill("heavy"),
+    "boss"
+  ];
+}
+function spawnWave(recovered=0){
+  allies=createAllies();
+  const formation=enemyFormation(wave);
+  const teamSize=allies.length+1;
+  const firstWaveSize=Math.max(enemyFormation(1).length,teamSize);
+  const reinforcements=Math.max(0,MIN_WAVE_ENEMIES-firstWaveSize);
+  const enemyCount=Math.max(formation.length,teamSize)+reinforcements;
+  while(formation.length<enemyCount)formation.push("scout");
+  enemies=formation.map((kind,index)=>{
+    const x=33+(W-66)*(index+1)/(enemyCount+1);
+    return fighter(x,x<player.x?1:-1,kind,index*.45+.45,wave-1);
+  });
+  pickups=rollSupplies();
+  nextWave=0;
+  toastTime=recovered?2:1.6;
+  const announcements=["第 "+wave+" 波",formation.length+" 名敌人"];
+  if(wave===TOTAL_WAVES)announcements.push("三位擂主登场");
+  else if(formation.includes("boss"))announcements.push("擂主登场");
+  if(recovered)announcements.push("恢复 "+recovered+" 点生命");
+  ui.toast.textContent=announcements.join(" · ");
+  updateHud();
+}
+function tone(freq,end,duration,type="triangle",volume=.06){
+  if(!sound||!audio||audio.state!=="running")return;
+  const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
+  osc.type=type;osc.frequency.setValueAtTime(freq,now);osc.frequency.exponentialRampToValueAtTime(end,now+duration);
+  gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+  osc.connect(gain).connect(audio.destination);osc.start();osc.stop(now+duration);
+}
+function action(key){
+  if(mode!=="playing")return;
+  if((key==="j"||key==="k")&&player.dash<=0){
+    const direction=Number(input("d","arrowright"))-Number(input("a","arrowleft"));
+    if(direction)player.facing=direction;
+  }
+  if((key==="w"||key===" "||key==="arrowup")&&player.grounded&&player.dash<=0){
+    jump(player);tone(260,510,.13);
+  }
+  if(key==="j"&&player.impact<=0&&player.dash<=0){
+    const weapon=supplies[player.weapon];
+    player.swingWeapon=player.weapon;
+    player.swing=.27;player.impact=weapon?.cooldown??.34;
+    tone(weapon?240:155,75,.1,"triangle",.045);
+    let struck=false;
+    for(const enemy of enemies){
+      const distance=(enemy.x-player.x)*player.facing;
+      if(enemy.hp&&enemy.delay<=0&&distance>=-20&&distance<=(weapon?.range??94)*enemy.size&&Math.abs(enemy.y-player.y)<65){
+        hit(enemy,weapon?.damage??PLAYER_UNARMED_DAMAGE,player.facing,player.weapon==="hammer"?1.65:1);struck=true;
+      }
+    }
+    if(weapon){spendWeaponUse(player);updateHud();}
+    if(struck)tone(105,43,.16,"square",.05);
+  }
+  if(key==="k"&&player.dashCool<=0){
+    startDash(player);
+    tone(760,190,.16);updateHud();
+  }
+  if(key==="l"&&bladeCooldown===0){
+    bladeCooldown=flyingBlade.cooldown;
+    bladeVolleysLeft=flyingBlade.volleys-1;
+    bladeVolleyWait=flyingBlade.interval;
+    fireBladeVolley();
+    updateBladeHud();
+  }
+}
+function fireBladeVolley(){
+  const volleyHits=new Map();
+  const volley=Array.from({length:flyingBlade.count},(_,i)=>makeBlade(i*2*Math.PI/flyingBlade.count,volleyHits));
+  // Cover visible enemies that sit between the evenly spaced paths at launch.
+  const screenDiagonal=Math.hypot(W,H);
+  for(const enemy of enemies){
+    if(!enemy.hp||enemy.delay>0||volley.some(shot=>bladeIntersects(shot,enemy,screenDiagonal)))continue;
+    const angle=Math.atan2(enemy.y-48*enemy.size-(player.y-48),enemy.x-player.x);
+    volley.push(makeBlade(angle,volleyHits));
+  }
+  bladeShots.push(...volley);
+  tone(510,1250,.16,"triangle",.07);
+}
+function makeBlade(angle,volleyHits){
+  const dx=Math.cos(angle),dy=Math.sin(angle);
+  return {x:player.x,y:player.y-48,dx:Math.abs(dx)<1e-9?0:dx,dy:Math.abs(dy)<1e-9?0:dy,hitEnemies:new Set(),volleyHits};
+}
+function bladeIntersects(shot,enemy,travel){
+  const radius=15*enemy.size;
+  let entry=0,exit=travel;
+  if(shot.dx===0){
+    if(Math.abs(enemy.x-shot.x)>radius)return false;
+  }else{
+    const left=(enemy.x-radius-shot.x)/shot.dx;
+    const right=(enemy.x+radius-shot.x)/shot.dx;
+    entry=Math.max(entry,Math.min(left,right));
+    exit=Math.min(exit,Math.max(left,right));
+  }
+  const top=enemy.y-93*enemy.size;
+  const bottom=enemy.y-6;
+  if(shot.dy===0){
+    if(shot.y<top||shot.y>bottom)return false;
+  }else{
+    const upper=(top-shot.y)/shot.dy;
+    const lower=(bottom-shot.y)/shot.dy;
+    entry=Math.max(entry,Math.min(upper,lower));
+    exit=Math.min(exit,Math.max(upper,lower));
+  }
+  return entry<=exit;
+}
+function updateBlade(dt){
+  if(bladeCooldown>0){
+    const previous=Math.ceil(bladeCooldown);
+    bladeCooldown=Math.max(0,bladeCooldown-dt);
+    if(Math.ceil(bladeCooldown)!==previous)updateBladeHud();
+  }
+  if(!bladeShots.length)return;
+  let landedHit=false;
+  bladeShots=bladeShots.filter(shot=>{
+    const horizontalEdge=shot.dx===0?Infinity:((shot.dx>0?W:0)-shot.x)/shot.dx;
+    const verticalEdge=shot.dy===0?Infinity:((shot.dy>0?H:0)-shot.y)/shot.dy;
+    const edge=Math.min(horizontalEdge,verticalEdge);
+    const travel=Math.min(flyingBlade.speed*dt,edge);
+    for(const enemy of enemies){
+      if(!enemy.hp||enemy.delay>0||shot.hitEnemies.has(enemy)||!bladeIntersects(shot,enemy,travel))continue;
+      shot.hitEnemies.add(enemy);
+      if(enemy.kind!=="scout"){
+        const count=shot.volleyHits.get(enemy)??0;
+        if(count>=flyingBlade.armoredHitsPerVolley)continue;
+        shot.volleyHits.set(enemy,count+1);
+      }
+      hit(enemy,flyingBlade.damage,Math.sign(shot.dx),1,true);
+      landedHit=true;
+    }
+    shot.x+=shot.dx*travel;shot.y+=shot.dy*travel;
+    return travel<edge;
+  });
+  if(landedHit)tone(280,96,.12,"triangle",.05);
+}
+function advanceBladeVolley(dt){
+  if(!bladeVolleysLeft)return;
+  bladeVolleyWait-=dt;
+  if(bladeVolleyWait<=0){
+    fireBladeVolley();
+    bladeVolleysLeft--;
+    bladeVolleyWait+=flyingBlade.interval;
+  }
+}
+function repelEnemiesWithShield(target,dir){
+  pulseEffects.push({x:target.x,y:target.y-46,life:shieldPulse.duration,pulse:shieldPulse});
+  for(const enemy of enemies){
+    const offset=enemy.x-target.x;
+    const distance=Math.hypot(offset,(enemy.y-target.y)*1.15);
+    if(!enemy.hp||enemy.delay>0||distance>shieldPulse.radius)continue;
+    enemy.push=(Math.sign(offset)||-dir)*shieldPulse.push;
+    enemy.vy=Math.min(enemy.vy,-shieldPulse.lift);
+    enemy.grounded=false;enemy.jumpTarget=null;
+    enemy.wind=0;enemy.attackTarget=null;enemy.swing=0;
+    enemy.cool=Math.max(enemy.cool,.5);
+  }
+}
+function hit(target,damage,dir,knockback=1,bypassGuard=false,bypassInv=false){
+  if(!target.hp||(!bypassInv&&target.inv>0))return;
+  if(target.guard&&!bypassGuard){
+    target.guard=false;
+    if(target.kind==="player"){
+      target.inv=.55;
+      repelEnemiesWithShield(target,dir);
+    }
+    shock(target.x,target.y-45,supplies.shield.color,dir);
+    tone(420,690,.14);
+    updateHud();
+    return;
+  }
+  target.hp=Math.max(0,target.hp-damage);target.flash=.13;target.push=dir*(target.kind==="player"?275:target.kind==="boss"?105:200)*knockback;
+  shock(target.x,target.y-45*target.size,target.color,dir);
+  shake=reducedMotion?0:target.kind==="player"?8:4;
+  if(target.kind==="player")target.inv=.55;
+  else {
+    target.wind=0;target.cool=Math.max(target.cool,.37);
+    if(target.kind==="ally")target.inv=.28;
+    if(!target.hp){
+      target.dead=.34;
+      score+=styles[target.kind].value??0;
+    }
+  }
+  if(score>best){
+    best=score;
+    try { localStorage.setItem("ink-arena-best",String(best)); } catch {}
+  }
+  updateHud();
+}
+function platformBelow(fighter){
+  return platforms.find(p=>fighter.x>=p.left&&fighter.x<=p.right&&p.y>=fighter.y);
+}
+function startDash(actor){
+  actor.dash=.17;actor.dashCool=1.15;actor.inv=Math.max(actor.inv,.23);actor.swing=0;
+}
+function jump(actor){
+  actor.vy=-480;
+  actor.grounded=false;
+}
+function fall(fighter,dt){
+  const floor=platformBelow(fighter)?.y??GROUND;
+  fighter.vy+=1250*dt;
+  fighter.y+=fighter.vy*dt;
+  fighter.grounded=fighter.vy>=0&&fighter.y>=floor;
+  if(fighter.grounded){fighter.y=floor;fighter.vy=0;}
+}
+function reachableApproach(platform,enemy){
+  while(enemy.y-platform.y>75&&platform.approaches){
+    const choices=platform.approaches;
+    platform=choices.find(p=>enemy.x>=p.left&&enemy.x<=p.right)
+      ?? choices[enemy.x<W/2?0:choices.length-1];
+  }
+  return platform;
+}
+function followPlatforms(enemy,target,dt,minRise=48,speed=enemy.speed){
+  const height=enemy.y-target.y;
+  const targetPlatform=platformBelow(target);
+  const enemyPlatform=platformBelow(enemy);
+  if(enemy.jumpTarget||(height>minRise&&targetPlatform)){
+    const destination=enemy.jumpTarget??reachableApproach(targetPlatform,enemy);
+    const targetX=clamp(target.x,destination.left+12,destination.right-12);
+    const edgeDistance=Math.max(destination.left-enemy.x,enemy.x-destination.right,0);
+    if(enemy.grounded&&destination.y<enemy.y&&edgeDistance<=43){
+      jump(enemy);
+      enemy.jumpTarget=destination;
+    }
+    const distance=targetX-enemy.x;
+    const movement=clamp(distance,-speed*dt,speed*dt);
+    enemy.x+=movement;enemy.run+=dt*10;
+    if(movement)enemy.facing=Math.sign(movement);
+    return true;
+  }
+  if(height< -minRise&&enemy.grounded&&enemyPlatform){
+    enemy.facing=enemy.x<(enemyPlatform.left+enemyPlatform.right)/2?-1:1;
+    enemy.x+=enemy.facing*enemy.speed*dt;enemy.run+=dt*10;
+    return true;
+  }
+  return false;
+}
+function spendWeaponUse(actor){
+  if(actor.weaponUses===Infinity)return;
+  if(--actor.weaponUses===0)actor.weapon=null;
+  if(actor.kind==="ally")updateHud();
+}
+function canLootGear(actor,pickup){
+  const item=supplies[pickup.kind];
+  if(item.uses){
+    if(!actor.weapon)return true;
+    if(actor.kind!=="ally")return false;
+    if(actor.weaponUses===Infinity)return pickup.kind!==actor.weapon;
+    return actor.weaponUses<=2;
+  }
+  return pickup.kind==="shield"&&actor.kind!=="ally"&&!actor.guard;
+}
+function collectSupplies(actor=player){
+  if(!actor.hp||actor.delay>0)return;
+  let tookWeapon=false;
+  pickups=pickups.filter(pickup=>{
+    if(Math.abs(actor.x-pickup.x)>26||Math.abs(actor.y-pickup.y)>25)return true;
+    const item=supplies[pickup.kind];
+    if(item.uses||pickup.kind==="shield"){
+      if(!canLootGear(actor,pickup))return true;
+      if(item.uses){
+        if(tookWeapon||weaponClaimedByOtherAlly(actor,pickup))return true;
+        actor.weapon=pickup.kind;actor.weaponUses=item.uses;
+        actor.gearTarget=null;tookWeapon=true;
+      }else actor.guard=true;
+    }else{
+      if(actor!==player)return true;
+      if(pickup.kind==="heal"){
+        if(player.hp>=player.max)return true;
+        player.hp=Math.min(player.max,player.hp+25);
+      }else if(pickup.kind==="haste"){
+        if(player.haste>0)return true;
+        player.haste=item.duration;
+      }else if(pickup.kind==="recharge"){
+        if(player.dashCool<=0)return true;
+        player.dashCool=0;
+      }
+    }
+    shock(pickup.x,pickup.y-37,item.color,actor.facing);
+    tone(420,760,.16);
+    updateHud();
+    return false;
+  });
+}
+function shock(x,y,color,dir){
+  for(let i=0;i<11;i++){
+    const angle=(Math.random()-.5)*2.7;
+    const speed=60+Math.random()*235;
+    effects.push({x,y,vx:dir*Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:.22+Math.random()*.22,color});
+  }
+}
+const input=(...keys)=>keys.some(key=>held.has(key)||Array.from(touchKeys.values()).includes(key));
+const gameKeys=new Set(["a","d","w","j","k","l"," ","arrowleft","arrowright","arrowup"]);
+window.addEventListener("keydown",event=>{
+  const key=event.key.toLowerCase();
+  if(event.metaKey||event.ctrlKey||event.altKey)return;
+  if((key==="p"||key==="escape")&&!event.repeat&&(mode==="playing"||mode==="paused")){
+    event.preventDefault();togglePause();return;
+  }
+  if(mode!=="playing"||!gameKeys.has(key)||(key===" "&&event.target instanceof HTMLButtonElement))return;
+  event.preventDefault();held.add(key);if(!event.repeat)action(key);
+});
+window.addEventListener("keyup",event=>held.delete(event.key.toLowerCase()));
+window.addEventListener("blur",()=>{if(mode==="playing")changeMode("paused");});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="playing")changeMode("paused");});
+document.querySelectorAll("[data-key]").forEach(button=>{
+  button.addEventListener("pointerdown",event=>{
+    if(mode!=="playing")return;
+    event.preventDefault();button.setPointerCapture(event.pointerId);
+    touchKeys.set(event.pointerId,button.dataset.key);action(button.dataset.key);
+  });
+  for(const event of ["pointerup","pointercancel","lostpointercapture"]){
+    button.addEventListener(event,e=>touchKeys.delete(e.pointerId));
+  }
+});
+ui.start.onclick=()=>mode==="paused"?changeMode("playing"):begin();
+ui.restart.onclick=begin;ui.pause.onclick=togglePause;
+ui.touchBlade.onclick=event=>{if(event.detail===0)action("l");};
+ui.sound.onclick=()=>{
+  sound=!sound;
+  if(sound){
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(Audio){
+      try { audio ||= new Audio();audio.resume().catch(()=>{}); } catch { sound=false; }
+    }else sound=false;
+  }
+  ui.sound.textContent=sound?"音效开":"音效关";
+  ui.sound.setAttribute("aria-pressed",String(sound));
+};
+function nearestTarget(actor,targets){
+  let nearest=null,bestDistance=Infinity;
+  for(const target of targets){
+    if(!target.hp||target.delay>0)continue;
+    const distance=Math.abs(actor.x-target.x)+Math.abs(actor.y-target.y)*1.35;
+    if(distance<bestDistance){nearest=target;bestDistance=distance;}
+  }
+  return nearest;
+}
+function weaponClaimedByOtherAlly(actor,pickup){
+  return actor.kind==="ally"&&allies.some(ally=>ally!==actor&&ally.hp&&ally.gearTarget===pickup);
+}
+function nearbyGear(actor,target){
+  const ally=actor.kind==="ally";
+  const needsWeapon=ally&&actor.weaponUses<=2;
+  const enemyClose=target&&Math.abs(target.y-actor.y)<53;
+  if(enemyClose&&Math.abs(target.x-actor.x)<(needsWeapon?45:85))return null;
+  let closest=null,bestDistance=150;
+  if(ally)bestDistance=!target?Infinity:needsWeapon?440:340;
+  for(const pickup of pickups){
+    const height=Math.abs(pickup.y-actor.y);
+    const distance=Math.abs(pickup.x-actor.x)+(ally?height*.7:0)
+      -(pickup===actor.gearTarget?45:0);
+    if(distance>=bestDistance||(!ally&&height>25)||!canLootGear(actor,pickup)
+      ||weaponClaimedByOtherAlly(actor,pickup))continue;
+    closest=pickup;bestDistance=distance;
+  }
+  return closest;
+}
+function advanceAllyPulse(ally,dt){
+  if(!ally.hp)return;
+  const previous=Math.ceil(ally.pulseCooldown);
+  ally.pulseCooldown=Math.max(0,ally.pulseCooldown-dt);
+  ally.jumpCooldown=Math.max(0,ally.jumpCooldown-dt);
+  if(ally.pulseCooldown===0){
+    const targets=enemies.filter(enemy=>enemy.hp&&enemy.delay<=0
+      &&Math.hypot(enemy.x-ally.x,(enemy.y-ally.y)*1.15)<=allyPulse.radius);
+    if(targets.length){
+      ally.pulseCooldown=allyPulse.cooldown;
+      pulseEffects.push({x:ally.x,y:ally.y-46,life:allyPulse.duration,pulse:allyPulse});
+      tone(730,135,.22,"triangle",.08);
+      for(const enemy of targets){
+        const hp=enemy.hp;
+        hit(enemy,allyPulse.damage,Math.sign(enemy.x-ally.x)||ally.facing,3);
+        if(enemy.hp&&enemy.hp<hp){
+          enemy.vy=-250;enemy.grounded=false;enemy.jumpTarget=null;
+        }
+      }
+    }
+  }
+  if(Math.ceil(ally.pulseCooldown)!==previous)updateHud();
+}
+function dodgeAlly(ally,enemies){
+  if(ally.dash>0)return;
+  const threat=enemies.find(enemy=>{
+    if(!enemy.hp||enemy.delay>0||enemy.attackTarget!==ally||enemy.wind<=0||enemy.wind>.32)return false;
+    const dx=ally.x-enemy.x;
+    const range=supplies[enemy.weapon]?.range??styles[enemy.kind].range;
+    return Math.abs(dx)<=range+20&&dx*enemy.facing>=-10&&Math.abs(ally.y-enemy.y)<53;
+  });
+  if(!threat)return;
+  if(ally.dashCool<=0&&threat.wind<=.2){
+    const away=Math.sign(ally.x-threat.x)||-threat.facing;
+    const wall=away>0?W-30:30;
+    ally.facing=Math.abs(ally.x-wall)>=70?away:-away;
+    ally.wind=0;ally.attackTarget=null;
+    startDash(ally);
+  }else if(ally.dashCool>0&&ally.grounded&&ally.jumpCooldown===0){
+    jump(ally);ally.jumpCooldown=1.3;
+  }
+}
+function moveAllyToSafety(ally,x,dt){
+  const step=ally.speed*ALLY_ESCAPE_SPEED_FACTOR*dt;
+  const movement=clamp(x-ally.x,-step,step);
+  ally.x+=movement;
+  ally.run=movement?ally.run+dt*10:0;
+  if(movement)ally.facing=Math.sign(movement);
+}
+function findRollerRefuge(ally,strike,footing){
+  const refuges=footing?[footing,leftStep,centerPlatform,rightStep]:[leftStep,centerPlatform,rightStep];
+  let refuge=null, bestDistance=Infinity;
+  for(const platform of refuges){
+    const left=platform.left+12,right=platform.right-12;
+    const candidates=strike
+      ?[clamp(Math.min(ally.x,strike.x-storm.radius-12),left,right),
+        clamp(Math.max(ally.x,strike.x+storm.radius+12),left,right)]
+      :[clamp(ally.x,left,right)];
+    for(const x of candidates){
+      if(strike&&Math.abs(x-strike.x)<storm.radius+12)continue;
+      const approach=reachableApproach(platform,ally);
+      const firstX=clamp(x,approach.left+12,approach.right-12);
+      const distance=Math.abs(ally.x-firstX)+Math.abs(firstX-x)+Math.max(0,ally.y-platform.y)*.6;
+      if(distance<bestDistance){
+        refuge={x,y:platform.y};bestDistance=distance;
+      }
+    }
+    if(platform===footing&&refuge)return refuge;
+  }
+  return refuge;
+}
+function avoidAllyHazards(ally,dt){
+  const strike=lightning?.warning>0?lightning:null;
+  const wheel=rollingWheel;
+  const wheelThreat=wheel&&(wheel.warning>0||wheel.dir*(ally.x-wheel.x)>=-roller.radius-16);
+  const footing=platformBelow(ally);
+  const highFooting=footing?.y<=roller.safeHeight?footing:null;
+  const nearStrike=strike&&Math.abs(ally.x-strike.x)<storm.radius+10;
+  if(!strike)ally.evadedStrike=null;
+  if(!wheelThreat)ally.rollerRefuge=null;
+  if(!nearStrike&&!(strike&&ally.evadedStrike===strike)&&!wheelThreat)return false;
+
+  ally.wind=0;ally.attackTarget=null;ally.dash=0;
+  if(nearStrike){
+    const clearance=storm.radius+12;
+    const exits=[strike.x-clearance,strike.x+clearance].filter(x=>x>=30&&x<=W-30);
+    const highExits=wheelThreat&&highFooting
+      ?exits.filter(x=>x>=highFooting.left+6&&x<=highFooting.right-6)
+      :[];
+    const choices=highExits.length?highExits:exits;
+    const exit=choices.reduce((closest,x)=>Math.abs(x-ally.x)<Math.abs(closest-ally.x)?x:closest);
+    ally.evadedStrike=strike;
+    ally.jumpTarget=null;ally.rollerRefuge=null;
+    moveAllyToSafety(ally,exit,dt);
+  }else if(wheelThreat){
+    if(ally.refugeStrike!==strike)ally.rollerRefuge=null;
+    ally.refugeStrike=strike;
+    if(highFooting||!ally.rollerRefuge){
+      ally.jumpTarget=null;
+      ally.rollerRefuge=findRollerRefuge(ally,strike,highFooting);
+    }
+    const refuge=ally.rollerRefuge;
+    if(refuge){
+      if(!followPlatforms(ally,refuge,dt,0,ally.speed*ALLY_ESCAPE_SPEED_FACTOR))moveAllyToSafety(ally,refuge.x,dt);
+    }else{
+      ally.run=0;
+    }
+  }else{
+    ally.run=0;
+  }
+  return true;
+}
+function settleFighter(actor,dt){
+  const margin=actor.kind==="player"?33:30;
+  const edge=clamp(actor.x,margin,W-margin);
+  if(actor.x!==edge&&actor.hp&&actor.delay<=0&&!actor.grounded){
+    const inward=Math.sign(edge-actor.x);
+    actor.facing=inward;
+    actor.push=inward*EDGE_BOUNCE_SPEED;
+    actor.dash=0;
+    actor.jumpTarget=null;
+    shock(edge,actor.y-35,actor.color,inward);
+  }
+  actor.x=edge;
+  fall(actor,dt);
+  if(actor.grounded)actor.jumpTarget=null;
+}
+function updateFighterAI(actor,targets,teammates,dt){
+  if(!actor.hp||actor.delay>0)return;
+  if(actor.kind==="ally"&&avoidAllyHazards(actor,dt)){
+    actor.gearTarget=null;
+    settleFighter(actor,dt);
+    return;
+  }
+  collectSupplies(actor);
+  if(actor.kind==="ally")dodgeAlly(actor,targets);
+  const meta=styles[actor.kind],weapon=supplies[actor.weapon],range=weapon?.range??meta.range;
+  const target=actor.wind>0?actor.attackTarget:nearestTarget(actor,targets);
+  const delta=target?target.x-actor.x:0;
+  const dir=Math.sign(delta)||actor.facing;
+  const gear=actor.wind>0||actor.dash>0?null:nearbyGear(actor,target);
+  if(actor.kind==="ally"){
+    if(gear!==actor.gearTarget&&actor.grounded)actor.jumpTarget=null;
+    actor.gearTarget=gear;
+  }
+  if(actor.dash>0){
+    actor.x+=actor.facing*DASH_SPEED*dt;actor.run=0;
+  }else if(actor.wind>0){
+    actor.wind-=dt;
+    if(actor.wind<=0){
+      actor.attackTarget=null;
+      actor.swing=.25;actor.swingWeapon=actor.weapon;
+      actor.cool=weapon?weapon.cooldown+.2:actor.kind==="boss"?1.05:.78;
+      if(target?.hp&&Math.abs(delta)<range+20&&delta*actor.facing>=-10&&Math.abs(actor.y-target.y)<53){
+        hit(target,weapon?.damage??actor.damage,actor.facing,actor.weapon==="hammer"?1.65:1);
+        tone(94,39,.18,"sawtooth",.055);
+      }
+      if(weapon)spendWeaponUse(actor);
+    }
+  }else if(gear){
+    if(actor.kind!=="ally"||!followPlatforms(actor,gear,dt,25)){
+      const offset=gear.x-actor.x;
+      actor.facing=Math.sign(offset)||actor.facing;
+      actor.x+=clamp(offset,-actor.speed*dt,actor.speed*dt);actor.run+=dt*10;
+    }
+  }else if(!target){
+    actor.run=0;
+  }else if(!followPlatforms(actor,target,dt)){
+    actor.facing=dir;
+    const footing=actor.grounded?platformBelow(actor):null;
+    const retreat=actor.x-dir*30;
+    const canRetreat=!footing||(retreat>=footing.left&&retreat<=footing.right);
+    if(Math.abs(delta)>range){
+      actor.x+=dir*actor.speed*dt;actor.run+=dt*10;
+    }else if(Math.abs(delta)<23&&canRetreat){
+      actor.x-=dir*actor.speed*.58*dt;actor.run+=dt*7;
+    }else{
+      actor.run=0;
+      if(actor.cool<=0&&Math.abs(actor.y-target.y)<53){
+        actor.wind=meta.windup;actor.attackTarget=target;
+        tone(225,280,.09,"triangle",.025);
+      }
+    }
+  }
+  for(const other of teammates){
+    if(other!==actor&&other.hp&&other.delay<=0&&Math.abs(other.x-actor.x)<27){
+      actor.x+=Math.sign(actor.x-other.x||dir)*32*dt;
+    }
+  }
+  settleFighter(actor,dt);
+  collectSupplies(actor);
+}
+function advanceHazards(dt){
+  const fighters=[player,...allies,...enemies];
+  if(!lightning){
+    lightningWait-=dt;
+    if(lightningWait<=0){
+      lightning={x:64+Math.random()*(W-128),warning:storm.warning,flash:storm.flash};
+      tone(340,520,.15,"triangle",.035);
+    }
+  }else if(lightning.warning>0){
+    lightning.warning-=dt;
+    if(lightning.warning<=0){
+      tone(580,66,.24,"sawtooth",.06);
+      for(const f of fighters){
+        if(f.hp&&f.delay<=0&&Math.abs(f.x-lightning.x)<=storm.radius){
+          hit(f,storm.damage,Math.sign(f.x-lightning.x)||1,1,true);
+        }
+      }
+    }
+  }else{
+    lightning.flash-=dt;
+    if(lightning.flash<=0){lightning=null;lightningWait=7+Math.random()*5;}
+  }
+
+  if(!rollingWheel){
+    rollerWait-=dt;
+    if(rollerWait<=0){
+      const dir=Math.random()<.5?1:-1;
+      rollingWheel={dir,x:dir>0?-roller.radius:W+roller.radius,warning:roller.warning,hitFighters:new Set()};
+      tone(165,90,.24,"triangle",.05);
+    }
+  }else if(rollingWheel.warning>0){
+    rollingWheel.warning-=dt;
+  }else{
+    const nextX=rollingWheel.x+rollingWheel.dir*roller.speed*dt;
+    const left=Math.min(nextX,rollingWheel.x)-roller.radius;
+    const right=Math.max(nextX,rollingWheel.x)+roller.radius;
+    for(const f of fighters){
+      if(!f.hp||f.delay>0||f.y<=roller.safeHeight||f.x<left||f.x>right||rollingWheel.hitFighters.has(f))continue;
+      rollingWheel.hitFighters.add(f);
+      hit(f,roller.damage,rollingWheel.dir,1.65,true,true);
+    }
+    rollingWheel.x=nextX;
+    if(nextX<-roller.radius||nextX>W+roller.radius){
+      rollingWheel=null;rollerWait=13+Math.random()*6;
+    }
+  }
+
+  const notices=[];
+  if(lightning?.warning>0)notices.push("闪电预警 · 离开标记区域");
+  if(rollingWheel){
+    const side=rollingWheel.dir>0?"左":"右";
+    notices.push(rollingWheel.warning>0?"滚轮从"+side+"侧来袭 · 跳上高台":"滚轮正在横扫 · 留在高台");
+  }
+  const message=notices.join("　");
+  if(ui.hazardNotice.textContent!==message)ui.hazardNotice.textContent=message;
+  ui.hazardNotice.hidden=!message;
+}
+function update(dt){
+  if(toastTime>0&&(toastTime-=dt)<=0)ui.toast.textContent="";
+  shake=Math.max(0,shake-44*dt);
+  if(player.haste>0){
+    player.haste=Math.max(0,player.haste-dt);
+    if(player.haste===0)updateHud();
+  }
+  const wasCooling=player.dashCool>0;
+  for(const f of [player,...allies,...enemies]){
+    for(const timer of ["swing","cool","inv","flash","dash","dashCool","impact","delay","dead"])f[timer]=Math.max(0,f[timer]-dt);
+    f.x+=f.push*dt;f.push*=Math.pow(.009,dt);
+  }
+  if(wasCooling&&player.dashCool<=0)updateHud();
+  const direction=Number(input("d","arrowright"))-Number(input("a","arrowleft"));
+  if(player.dash>0)player.x+=player.facing*DASH_SPEED*dt;
+  else if(direction){
+    player.facing=direction;player.x+=direction*(player.haste>0?405:270)*dt;
+  }
+  settleFighter(player,dt);
+  player.run=direction&&player.grounded?player.run+dt*14:0;
+  collectSupplies();
+  updateBlade(dt);
+  advanceBladeVolley(dt);
+  for(const pulse of pulseEffects)pulse.life-=dt;
+  pulseEffects=pulseEffects.filter(pulse=>pulse.life>0);
+  for(const ally of allies){
+    advanceAllyPulse(ally,dt);
+    updateFighterAI(ally,enemies,allies,dt);
+  }
+  const defenders=[player,...allies];
+  for(const enemy of enemies)updateFighterAI(enemy,defenders,enemies,dt);
+  advanceHazards(dt);
+  for(const p of effects){
+    p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=400*dt;
+  }
+  effects=effects.filter(p=>p.life>0);
+  if(!player.hp){ui.toast.textContent="";changeMode("lost");return;}
+  if(enemies.every(f=>!f.hp)){
+    nextWave+=dt;
+    if(nextWave>.9){
+      if(wave===TOTAL_WAVES){
+        ui.toast.textContent="";
+        changeMode("won");
+        tone(350,850,.55);
+        return;
+      }
+      const recovered=Math.min(100,player.max-player.hp);
+      player.hp+=recovered;
+      wave++;
+      spawnWave(recovered);
+    }
+  }
+}
+const background=document.createElement("canvas");background.width=W;background.height=H;
+const b=background.getContext("2d");
+function buildStage(){
+  const sky=b.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#161223");sky.addColorStop(.65,"#523452");sky.addColorStop(1,"#251b35");
+  b.fillStyle=sky;b.fillRect(0,0,W,H);
+  const haze=b.createRadialGradient(549,230,4,549,230,390);
+  haze.addColorStop(0,"#a6618e64");haze.addColorStop(1,"#80527600");b.fillStyle=haze;b.fillRect(0,0,W,H);
+  b.save();b.beginPath();b.arc(550,204,123,0,Math.PI*2);b.clip();
+  const moon=b.createLinearGradient(0,75,0,340);moon.addColorStop(0,"#ad7dbe");moon.addColorStop(1,"#df8fa4");
+  b.fillStyle=moon;b.fillRect(415,75,270,260);
+  b.fillStyle="#59385765";for(let i=0;i<11;i++)b.fillRect(420,183+i*14,260,2+i*.67);
+  b.restore();
+  let seed=421;
+  const rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  for(let i=0;i<100;i++){
+    b.fillStyle=rand()>.78?"#d9adc4a0":"#c99bbb53";
+    const r=rand();b.fillRect(rand()*W,rand()*286,r> .92?2:1,r>.92?2:1);
+  }
+  for(let layer=0;layer<2;layer++){
+    const base=layer===0?398:433;
+    for(let x=-8;x<W;){
+      const width=17+rand()*(layer?60:38), height=22+rand()*(layer?147:95);
+      b.fillStyle=layer?"#1c172a":"#382742";b.fillRect(x,base-height,width, height);
+      if(rand()>.66)b.fillRect(x+width*.27,base-height-9,width*.38,10);
+      if(rand()>.80)b.fillRect(x+width*.34,base-height-26,2,25);
+      for(let dx=6;dx<width-4;dx+=9){
+        for(let dy=9;dy<height-8;dy+=11){
+          if(rand()>.84){
+            b.fillStyle=layer?"#da90bc55":"#ba7ba450";b.fillRect(x+dx,base-height+dy,3,4);
+          }
+        }
+      }
+      x+=width+2+rand()*9;
+    }
+  }
+  for(const x of [76,1004]){
+    b.save();b.translate(x,0);b.scale(x< W/2?1:-1,1);
+    b.fillStyle="#191323";b.fillRect(-10,185,20,239);b.fillRect(-17,410,34,22);
+    b.fillStyle="#3e2a48";b.fillRect(5,206,3,170);
+    b.fillStyle="#291d39";b.fillRect(-15,177,95,17);
+    b.fillStyle="#c398ea";b.shadowColor="#c398ea";b.shadowBlur=18;b.fillRect(3,181,70,4);b.shadowBlur=0;
+    const beam=b.createLinearGradient(0,191,108,367);beam.addColorStop(0,"#c398ea29");beam.addColorStop(1,"#c398ea00");
+    b.fillStyle=beam;b.beginPath();b.moveTo(5,187);b.lineTo(73,187);b.lineTo(205,420);b.lineTo(-19,420);b.fill();
+    b.restore();
+  }
+  const floor=b.createLinearGradient(0,GROUND,0,H);floor.addColorStop(0,"#322441");floor.addColorStop(1,"#151120");
+  b.fillStyle=floor;b.fillRect(0,GROUND,W,H-GROUND);
+  b.strokeStyle="#86609a50";b.lineWidth=1;
+  for(let x=-800;x<2000;x+=125){
+    b.beginPath();b.moveTo(W/2+(x-W/2)*.55,GROUND);b.lineTo(x,H);b.stroke();
+  }
+  for(const y of [433,449,472,506]){
+    b.beginPath();b.moveTo(0,y);b.lineTo(W,y);b.stroke();
+  }
+  b.fillStyle="#b591c780";b.fillRect(0,GROUND-1,W,2);
+  b.fillStyle="#d9b0e77a";
+  for(let x=14;x<W;x+=37)b.fillRect(x,GROUND+17,13,2);
+}
+buildStage();
+function limb(path,width,color){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(path[0][0],path[0][1]);
+  for(const [x,y] of path.slice(1))ctx.lineTo(x,y);
+  ctx.stroke();
+}
+function drawPlatforms(){
+  for(const p of platforms){
+    const width=p.right-p.left;
+    ctx.fillStyle="#191423";ctx.fillRect(p.left,p.y,width,13);
+    ctx.fillStyle="#c8a4e9";ctx.fillRect(p.left,p.y,width,3);
+    ctx.fillStyle="#614778";ctx.fillRect(p.left+9,p.y+8,width-18,2);
+    ctx.fillStyle="#9b76b7";
+    ctx.fillRect(p.left+9,p.y+6,11,5);ctx.fillRect(p.right-20,p.y+6,11,5);
+  }
+}
+function drawItemIcon(kind,color){
+  ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineCap="round";
+  if(kind==="blade"){
+    limb([[-8,8],[9,-9]],4,color);
+    limb([[-7,0],[0,7]],2,color);
+  }else if(kind==="hammer"){
+    limb([[-7,9],[5,-3]],4,color);
+    ctx.save();ctx.rotate(Math.PI/4);ctx.fillRect(-9,-10,18,10);ctx.restore();
+  }else if(kind==="spear"){
+    limb([[-10,10],[6,-6]],2.5,color);
+    ctx.beginPath();ctx.moveTo(2,-7);ctx.lineTo(10,-10);ctx.lineTo(7,-2);ctx.closePath();ctx.fill();
+  }else if(kind==="gloves"){
+    ctx.fillRect(-10,-3,9,10);ctx.fillRect(2,-7,9,10);
+    limb([[-8,-5],[-4,-5]],3,color);limb([[4,-9],[8,-9]],3,color);
+  }else if(kind==="heal"){
+    ctx.fillRect(-9,-3,18,6);ctx.fillRect(-3,-9,6,18);
+  }else if(kind==="shield"){
+    ctx.beginPath();ctx.moveTo(-9,-7);ctx.lineTo(0,-10);ctx.lineTo(9,-7);
+    ctx.lineTo(7,4);ctx.lineTo(0,10);ctx.lineTo(-7,4);ctx.closePath();ctx.fill();
+  }else if(kind==="haste"){
+    limb([[-9,-6],[-2,0],[-9,6]],3,color);
+    limb([[1,-6],[8,0],[1,6]],3,color);
+  }else if(kind==="recharge"){
+    ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(8,0);ctx.lineTo(0,10);
+    ctx.lineTo(-8,0);ctx.closePath();ctx.fill();
+    limb([[0,-7],[3,0],[0,7]],1.5,"#171222");
+  }
+}
+function drawPickups(time){
+  for(const item of pickups){
+    const {name,color}=supplies[item.kind];
+    ctx.save();
+    ctx.translate(item.x,item.y-35+(reducedMotion?0:Math.sin(time*4+item.x)*3));
+    ctx.fillStyle="#171222";
+    ctx.strokeStyle=color;ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.stroke();
+    drawItemIcon(item.kind,color);
+    ctx.textAlign="center";ctx.font="700 16px sans-serif";ctx.fillStyle=color;
+    ctx.fillText(name,0,-23);
+    ctx.restore();
+  }
+}
+function drawFighter(f,time){
+  if(f.delay>0||(!f.hp&&f.dead<=0&&f.kind!=="player"))return;
+  ctx.save();
+  if(!f.hp&&f.kind!=="player")ctx.globalAlpha=f.dead/.34;
+  const floor=platformBelow(f)?.y??GROUND;
+  ctx.fillStyle="#0a0712a0";ctx.beginPath();ctx.ellipse(f.x,floor+2,30*f.size*(1-(floor-f.y)/250),6,0,0,Math.PI*2);ctx.fill();
+  ctx.translate(f.x,f.y);ctx.scale(f.facing*f.size,f.size);
+  if(!f.hp)ctx.rotate(-Math.PI*(1-(f.kind==="player"?.34:f.dead))*.42);
+  if(f.inv>.24&&Math.floor(f.inv*24)%2===0)ctx.globalAlpha*=.48;
+  const step=Math.sin(f.run), jump=!f.grounded;
+  const breathe=mode==="playing"?Math.sin(time*5+f.x)*1.2:0;
+  const hip=-33+breathe, shoulder=-60+breathe;
+  const tint=f.flash?"#fff6ff":f.color;
+  const attack=f.swing>0, wind=f.wind>0, dash=f.dash>0;
+  const front=attack?45:wind?-24:dash?23:13-step*13;
+  const handY=attack?-54:wind?-52:-44+step*4;
+  if(wind){
+    ctx.strokeStyle=tint;ctx.lineWidth=2;ctx.globalAlpha*=.7;
+    ctx.beginPath();ctx.arc(2,-47,39,-1.2,1.25);ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillStyle=tint;ctx.font="900 21px sans-serif";ctx.fillText("!",-3,-102);
+  }
+  ctx.lineJoin="round";ctx.lineCap="round";
+  if(dash){
+    for(let i=0;i<3;i++){
+      ctx.globalAlpha=.52-i*.13;
+      limb([[-13,-60+i*12],[-54-i*8,-60+i*12]],3,tint);
+    }
+    ctx.globalAlpha=1;
+  }
+  if(attack){
+    const weapon=supplies[f.swingWeapon];
+    ctx.save();ctx.globalAlpha=clamp(f.swing*3,0,.7);ctx.strokeStyle=weapon?.color??tint;ctx.lineWidth=5;
+    ctx.beginPath();ctx.ellipse(19,-54,weapon?weapon.range*.63:53,26,-.25,-1.02,.96);ctx.stroke();ctx.restore();
+  }
+  const paths=[
+    [[0,hip],[-11+step*10,-17],[-19+step*23,jump?-10:-2]],
+    [[0,hip],[12-step*9,jump?-24:-17],[19-step*24,jump?-12:-2]],
+    [[5,shoulder],[-13+step*11,-50],[-14+step*14,-37]],
+    [[0,hip],[5,shoulder],[7,-71]],
+    [[5,shoulder],[front*.58,-51], [front,handY]]
+  ];
+  for(const path of paths)limb(path,12,"#140f22");
+  for(const [i,path] of paths.entries())limb(path,6.5,i===0||i===2?f.color+"ad":tint);
+  ctx.fillStyle="#171122";ctx.strokeStyle=tint;ctx.lineWidth=4.5;
+  ctx.beginPath();ctx.arc(8,-80+breathe,12.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+  limb([[10,-81+breathe],[16,-81+breathe]],2.4,tint);
+  const equipped=attack?f.swingWeapon:f.weapon;
+  if(equipped){
+    ctx.save();ctx.translate(front+12,handY-10);ctx.scale(1.35,1.35);
+    drawItemIcon(equipped,supplies[equipped].color);ctx.restore();
+  }
+  if(f.guard){
+    ctx.strokeStyle="#b89cfa9c";ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(0,-45,31,43,0,0,Math.PI*2);ctx.stroke();
+  }
+  if(f.kind==="player")limb([[-5,-67],[-19,-68],[-29-step*5,-65]],3.5,tint);
+  if(f.kind==="boss")limb([[0,-92],[4,-100],[10,-94],[17,-100],[19,-91]],2.8,tint);
+  if(f.kind!=="player"&&mode!=="ready"&&f.hp){
+    ctx.fillStyle="#14101e";ctx.fillRect(-20,-116,40,4);
+    ctx.fillStyle=tint;ctx.fillRect(-20,-116,40*f.hp/f.max,4);
+    if(f.label){
+      ctx.save();ctx.scale(f.facing,1);
+      ctx.textAlign="center";ctx.font="bold 13px sans-serif";
+      ctx.fillText(f.label,0,-121);ctx.restore();
+    }else if(f.kind==="ally"){
+      ctx.beginPath();ctx.moveTo(0,-132);ctx.lineTo(5,-126);ctx.lineTo(0,-120);ctx.lineTo(-5,-126);ctx.closePath();ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function drawHazards(){
+  if(lightning){
+    const {x,warning,flash}=lightning;
+    ctx.save();
+    if(warning>0){
+      ctx.fillStyle="#9dd5ff26";
+      ctx.fillRect(x-storm.radius,0,storm.radius*2,GROUND);
+      ctx.strokeStyle="#bcecfa";
+      ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.strokeRect(x-storm.radius,2,storm.radius*2,GROUND-2);
+    }else{
+      ctx.globalAlpha=flash/storm.flash;
+      ctx.strokeStyle="#b4dcff";ctx.lineWidth=12;
+      ctx.beginPath();ctx.moveTo(x-12,0);ctx.lineTo(x+15,110);ctx.lineTo(x-17,218);
+      ctx.lineTo(x+16,302);ctx.lineTo(x,GROUND);ctx.stroke();
+      ctx.strokeStyle="#f7fbff";ctx.lineWidth=4;ctx.stroke();
+    }
+    ctx.restore();
+  }
+  if(!rollingWheel)return;
+  ctx.save();
+  if(rollingWheel.warning>0){
+    const edge=rollingWheel.dir>0?0:W-16;
+    ctx.fillStyle="#fcb376";
+    ctx.fillRect(edge,roller.safeHeight,16,GROUND-roller.safeHeight);
+  }else{
+    ctx.translate(rollingWheel.x,GROUND-roller.radius);
+    ctx.rotate(reducedMotion?0:rollingWheel.x/roller.radius);
+    ctx.fillStyle="#482a2c";ctx.strokeStyle="#ffbb7a";ctx.lineWidth=6;
+    ctx.beginPath();ctx.arc(0,0,roller.radius-3,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.lineWidth=3;ctx.strokeStyle="#ca896d";
+    for(let i=0;i<8;i++){
+      const angle=i*Math.PI/4;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(angle)*(roller.radius-9),Math.sin(angle)*(roller.radius-9));ctx.stroke();
+    }
+    ctx.fillStyle="#ffdfab";ctx.beginPath();ctx.arc(0,0,9,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function render(time){
+  ctx.save();
+  const offset=shake?Math.sin(time*106)*shake:0;
+  ctx.translate(offset,0);
+  ctx.drawImage(background,0,0);
+  drawPlatforms();
+  drawPickups(time);
+  for(const shot of bladeShots){
+    ctx.save();
+    ctx.translate(shot.x,shot.y);
+    ctx.rotate(Math.atan2(shot.dy,shot.dx));
+    ctx.fillStyle=flyingBlade.color;
+    ctx.beginPath();
+    ctx.moveTo(14,0);ctx.quadraticCurveTo(2,-10,-9,-5);ctx.lineTo(-28,-7);
+    ctx.lineTo(-18,-1);ctx.lineTo(-30,6);ctx.lineTo(-8,5);
+    ctx.quadraticCurveTo(2,10,14,0);ctx.fill();
+    ctx.fillStyle="#ffe6a0";
+    ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-4,-3);ctx.lineTo(-16,0);ctx.lineTo(-4,3);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+  for(const {x,y,life,pulse} of pulseEffects){
+    ctx.save();
+    const fraction=life/pulse.duration;
+    const radius=reducedMotion?pulse.radius:pulse.radius*(1-.85*fraction);
+    ctx.globalAlpha=fraction*.8;ctx.strokeStyle=pulse.color;ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(x,y,radius,radius/1.15,0,0,Math.PI*2);ctx.stroke();
+    ctx.restore();
+  }
+  for(const ally of allies)drawFighter(ally,time);
+  drawFighter(player,time);
+  for(const f of enemies)drawFighter(f,time);
+  drawHazards();
+  for(const p of effects){
+    ctx.globalAlpha=clamp(p.life*4,0,1);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,4,3);
+  }
+  ctx.restore();
+}
+let prior=0;
+function frame(now){
+  const dt=prior?Math.min((now-prior)/1000,.034):0;
+  prior=now;
+  if(mode==="playing")update(dt);
+  render(now/1000);
+  requestAnimationFrame(frame);
+}
+reset();changeMode("ready");requestAnimationFrame(frame);
+</script>
+</body>
+</html>
