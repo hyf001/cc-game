@@ -22,9 +22,9 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 .eyebrow{color:var(--purple);font:800 11px ui-monospace,monospace;letter-spacing:.28em}.card h1{font-size:clamp(35px,7vw,72px);line-height:1.05;letter-spacing:.08em;margin:10px 0 8px;font-weight:950;text-shadow:3px 3px #644b81}.card p{font-size:14px;color:#c6bfd6;margin:0 0 19px}.primary{color:#171b10;background:var(--lime);border:0;border-radius:8px;min-width:154px;padding:11px 20px;font-weight:850;box-shadow:0 4px #92ab52}.primary:hover{background:#edffba}.primary:active{transform:translateY(2px);box-shadow:0 2px #92ab52}
 .toast{position:absolute;z-index:1;inset:16px 0 auto;text-align:center;pointer-events:none;color:#e6d8ff;font-size:clamp(17px,3vw,27px);font-weight:850;text-shadow:0 2px 6px #0b0614}
 .hazard-notice{position:absolute;z-index:1;inset:auto 9px 9px;text-align:center;pointer-events:none;color:#ffe2a7;font-weight:750;font-size:clamp(12px,2.4vw,17px);text-shadow:0 2px 6px #0b0614}
-.controls{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:13px 22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}.hint{display:flex;align-items:center;gap:6px;white-space:nowrap}.hint:first-child{margin-right:3px}.ready{color:var(--lime)}kbd{display:inline-grid;place-items:center;min-width:23px;padding:3px 5px;border:1px solid #484256;border-bottom-width:2px;border-radius:5px;background:#242032;color:#efe9fd;font:700 11px ui-monospace,monospace}.footer{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--dim);font-size:12px;padding:13px 3px}.footer strong{color:var(--lime);font:700 13px ui-monospace,monospace}
+.controls{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 12px;padding:10px 12px;border:1px solid #3a324d;border-radius:12px;background:#171522;color:var(--dim);font-size:12px}.hint{display:flex;align-items:center;gap:5px;min-height:32px;padding:4px 8px;border:1px solid #302d42;border-radius:8px;background:#1d1a2a;white-space:nowrap}.hint b{color:#f5f2ff;font-size:12px}.pad{display:inline-flex;align-items:center;min-height:23px;padding:2px 7px;border:1px solid #5c4a78;border-radius:12px;background:#292038;color:#d9c5ff;font-weight:750}.gamepad-status{margin-left:auto;border-color:#3d394c;background:transparent}.gamepad-status.connected{color:var(--lime);border-color:#60733d}.ready{color:var(--lime)}kbd{display:inline-grid;place-items:center;min-width:23px;padding:3px 5px;border:1px solid #484256;border-bottom-width:2px;border-radius:5px;background:#242032;color:#efe9fd;font:700 11px ui-monospace,monospace}.footer{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--dim);font-size:12px;padding:13px 3px}.footer strong{color:var(--lime);font:700 13px ui-monospace,monospace}
 .touch{display:none;justify-content:space-between;padding:10px;gap:10px;border-top:1px solid var(--line);touch-action:none}.touch div{display:flex;gap:6px}.touch button{height:49px;min-width:46px;padding:0 7px;border:1px solid #584b6f;border-radius:8px;background:#272137;font-weight:750;font-size:14px;touch-action:none;user-select:none}.touch button[data-key=j]{background:var(--lime);color:#16190f}
-@media(pointer:coarse),(max-width:650px){.touch{display:flex}.controls{display:none}.stage{min-height:255px}.hud{padding:11px 11px;gap:10px}.top{margin-bottom:13px}.shell{padding-top:15px}.card{padding:17px 14px 19px}.card p{font-size:13px}.actions{gap:5px}.icon{padding:7px}.mark{width:34px;height:34px;font-size:21px}.brand{gap:7px}}
+@media(pointer:coarse),(max-width:650px){.touch{display:flex}.controls{flex-wrap:nowrap;overflow-x:auto;padding:8px}.hint{flex:0 0 auto}.gamepad-status{margin-left:0}.stage{min-height:255px}.hud{padding:11px 11px;gap:10px}.top{margin-bottom:13px}.shell{padding-top:15px}.card{padding:17px 14px 19px}.card p{font-size:13px}.actions{gap:5px}.icon{padding:7px}.mark{width:34px;height:34px;font-size:21px}.brand{gap:7px}}
 .touch button[data-key=l]{background:#563126;color:#ffd2a5;min-width:51px}
 .touch{flex-wrap:wrap}.touch button[data-key=k]{background:#513324;color:#ffd69f}
 @media(max-width:370px){.touch div{gap:4px}.touch button{min-width:37px;padding-inline:4px}}
@@ -55,6 +55,16 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
   <div class="brand"><span class="mark" aria-hidden="true">✦</span><div><strong>小人大战</strong><small>INK ARENA</small></div></div>
   <div class="actions"><button class="icon" id="sound" type="button" aria-pressed="false">音效关</button><button class="icon" id="pause" type="button" disabled="">暂停</button><button class="icon" id="restart" type="button" disabled="">重开</button></div>
 </header>
+<div class="controls" aria-label="键盘与游戏手柄操作">
+  <span class="hint"><b>开始 / 重开</b><kbd>Enter</kbd><span class="pad">🎮 A / ＋</span></span>
+  <span class="hint"><b>移动</b><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd><span class="pad">🎮 左摇杆 / 十字键</span></span>
+  <span class="hint"><b>跳跃</b><kbd>W</kbd><kbd>↑</kbd><kbd>空格</kbd><span class="pad">🎮 A</span></span>
+  <span class="hint"><b>攻击</b><kbd>J</kbd><span class="pad">🎮 X / ZR（右扳机）</span></span>
+  <span class="hint"><b>手雷</b><kbd>K</kbd><span class="pad">🎮 B</span></span>
+  <span class="hint"><b>火弦标</b><kbd>L</kbd><span class="pad">🎮 Y</span><span id="bladeStatus" class="ready">就绪</span></span>
+  <span class="hint"><b>暂停 / 继续</b><kbd>P</kbd><kbd>Esc</kbd><span class="pad">🎮 ＋（菜单键）</span></span>
+  <span class="hint gamepad-status" id="gamepadStatus" aria-live="polite">🎮 等待手柄</span>
+</div>
 <section class="cabinet" aria-label="墨色擂台">
   <div class="hud">
     <div><div class="label">生命</div><div class="health"><progress id="health" max="900" value="900" aria-label="生命值"></progress><span id="hp">900 / 900</span></div></div>
@@ -73,14 +83,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
         <button class="primary" id="start" type="button">开始战斗</button>
       </div>
     </div>
-  </div>
-  <div class="controls" aria-label="键盘操作">
-    <span class="hint"><kbd>A</kbd><kbd>D</kbd> 或 <kbd>←</kbd><kbd>→</kbd> 移动</span>
-    <span class="hint"><kbd>W</kbd><kbd>↑</kbd> 或 <kbd>空格</kbd> 跳跃</span>
-    <span class="hint"><kbd>J</kbd> 攻击</span>
-    <span class="hint"><kbd>L</kbd> 火弦标五连发 <span id="bladeStatus" class="ready">就绪</span></span>
-    <span class="hint"><kbd>K</kbd> 投掷手雷</span>
-    <span class="hint"><kbd>P</kbd> 暂停</span>
   </div>
   <div class="touch" aria-label="触屏操作">
     <div><button type="button" data-key="a" aria-label="向左">◀</button><button type="button" data-key="d" aria-label="向右">▶</button><button type="button" data-key="k" id="touchGrenade" disabled="">手雷</button></div>
@@ -141,11 +143,17 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
     <div><dt>投掷手雷</dt><dd>K</dd></div>
     <div><dt>火弦标五连发</dt><dd>L</dd></div>
     <div><dt>暂停 / 继续</dt><dd>P 或 Esc</dd></div>
+    <div><dt>手柄移动</dt><dd>左摇杆或方向键</dd></div>
+    <div><dt>手柄跳跃</dt><dd>A</dd></div>
+    <div><dt>手柄攻击</dt><dd>X 或 ZR（右扳机）</dd></div>
+    <div><dt>手柄技能</dt><dd>B 手雷、Y 火弦标</dd></div>
+    <div><dt>手柄开始 / 暂停</dt><dd>A 或 ＋ 开始，＋ 暂停</dd></div>
   </dl>
   <p>空手普攻每次命中造成 60 点伤害。手机可用画面下方的触屏按钮。靠近道具即可拾取，空手时可拾取武器。</p>
   <p>护盾最多能挡下 50 发机枪子弹，或挡一次普通攻击。玩家的护盾耗尽时会弹开附近的敌人。</p>
   <p>角色在空中碰到擂台的左右边缘时会弹回场内。</p>
   <p>每波刷新一把机枪，空手的玩家和对手都能拾取。每把有 50 发，每发 50 点伤害。按住 J 朝角色面向的方向平射。</p>
+  <p>每波刷新一把火箭炮，仅玩家可以拾取。按 J 每轮发射 4 枚追踪火箭，共 5 轮；每枚命中造成 700 点伤害，目标倒下后会自动追踪下一名敌人。</p>
   <p>每波刷新一枚手雷。拾取后按 K 投掷，落地时对范围内的敌人造成 700 点伤害。爆炸半径是队友电磁波的 1.5 倍，投出即消耗。</p>
   <p>僵尸和队友倒下时会掉落捡来的武器和随身手雷。武器会保留剩余使用次数。</p>
   <p>每波还会刷新 6 把近战武器。队友会分头搜寻地面和高台上的武器，手里的武器快用完时会优先找下一把。</p>
@@ -169,6 +177,7 @@ const LIME = "#dbfc85", PINK = "#ff8eac";
 const allyPulse={damage:700,radius:145,cooldown:10,duration:.4,color:"#8feff5"};
 const shieldPulse={radius:130,duration:.32,push:550,lift:235,color:"#b89cfa"};
 const flyingBlade={cooldown:5,speed:1150,count:48,volleys:5,interval:.2,damage:150,armoredHitsPerVolley:1,color:"#ff793c"};
+const rocketBlast={radius:42,duration:.28,color:"#ff9a3d"};
 // Platforms only stop a fighter who is descending onto the top.
 const leftPlatform={left:250,right:397,y:362};
 const rightPlatform={left:683,right:830,y:362};
@@ -194,6 +203,7 @@ const supplies = {
   spear:{name:"光矛",color:"#8dc9ff",uses:4,damage:29,range:184,cooldown:.4},
   gloves:{name:"疾风拳套",color:"#ff9fc9",uses:7,damage:26,range:88,cooldown:.21},
   machineGun:{name:"机枪",color:"#ffe587",uses:50,damage:50,speed:1100,cooldown:.08,range:420},
+  rocketLauncher:{name:"火箭炮",color:"#ff9a3d",uses:5,damage:700,speed:430,turnSpeed:5.8,cooldown:.72,rocketsPerSalvo:4},
   heal:{name:"回血包",color:LIME},
   shield:{name:"护盾",color:shieldPulse.color},
   haste:{name:"加速药剂",color:"#ffd97d",duration:6},
@@ -204,7 +214,9 @@ const lootKinds = Object.keys(supplies);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const held = new Set();
 const touchKeys = new Map();
-const ui = Object.fromEntries(["health","hp","wave","score","toast","hazardNotice","overlay","eyebrow","title","description","start","best","pause","restart","sound","equipment","allyCount","bladeStatus","touchBlade","touchGrenade"].map(id => [id,el(id)]));
+const gamepadKeys = new Set();
+let previousGamepadKeys = new Set(), previousGamepadPause=false;
+const ui = Object.fromEntries(["health","hp","wave","score","toast","hazardNotice","overlay","eyebrow","title","description","start","best","pause","restart","sound","equipment","allyCount","bladeStatus","touchBlade","touchGrenade","gamepadStatus"].map(id => [id,el(id)]));
 const allyHealth = ["A","B","C","D","E","F","G"].map(letter=>({
   letter,card:el("ally-card-"+letter),value:el("ally-hp-"+letter),bar:el("ally-bar-"+letter),weaponStatus:el("ally-weapon-"+letter),pulseStatus:el("ally-pulse-"+letter)
 }));
@@ -214,7 +226,7 @@ let mode="ready", player, enemies, allies, effects, wave, score, best=0, nextWav
 let pickups=[],pulseEffects=[];
 let lightning,rollingWheel,lightningWait,rollerWait;
 let bladeShots=[], bladeCooldown=0;
-let bullets=[],grenades=[];
+let bullets=[],grenades=[],rockets=[];
 let bladeVolleysLeft=0, bladeVolleyWait=0;
 try { best = Number(localStorage.getItem("ink-arena-best")) || 0; } catch {}
 const TOTAL_WAVES = 50;
@@ -266,7 +278,7 @@ function reset(){
   lightningWait=5+Math.random()*3;rollerWait=9+Math.random()*4;
   ui.hazardNotice.textContent="";ui.hazardNotice.hidden=true;
   bladeShots=[];bladeCooldown=0;
-  bullets=[];grenades=[];
+  bullets=[];grenades=[];rockets=[];
   bladeVolleysLeft=0;bladeVolleyWait=0;
   updateHud();
 }
@@ -292,8 +304,8 @@ function updateHud(){
     bar.max=ally.max;bar.value=ally.hp;
     card.classList.toggle("down",ally.hp===0);
   });
-  const hasGun=player.weapon==="machineGun";
-  const weaponText=player.weapon ? supplies[player.weapon].name+" · "+player.weaponUses+(hasGun?" 发":" 次") : "空手";
+  const hasGun=player.weapon==="machineGun",hasRocket=player.weapon==="rocketLauncher";
+  const weaponText=player.weapon ? supplies[player.weapon].name+" · "+player.weaponUses+(hasGun?" 发":hasRocket?" 轮":" 次") : "空手";
   ui.touchGrenade.disabled=mode!=="playing"||!player.hasGrenade;
   const equipmentText="武器："+weaponText+(player.guard?"  ｜  护盾 "+player.guardRounds+" 发":"")
     +(player.hasGrenade?"  ｜  手雷 ×1":"")
@@ -338,18 +350,18 @@ function drawRandom(list){
   return list.splice(index,1)[0];
 }
 function rollSupplies(){
-  const weapons=lootKinds.filter(kind=>kind!=="machineGun"&&supplies[kind].uses);
+  const weapons=lootKinds.filter(kind=>kind!=="machineGun"&&kind!=="rocketLauncher"&&supplies[kind].uses);
   const bonuses=lootKinds.filter(kind=>kind!=="grenade"&&!supplies[kind].uses);
   const upper=drawRandom([...upperPlatforms]);
   const remaining=platforms.filter(platform=>platform!==upper);
   const zones=[...groundLootZones,upper];
-  for(let i=0;i<8;i++)zones.push(drawRandom(remaining));
+  for(let i=0;i<9;i++)zones.push(drawRandom(remaining));
 
   const kinds=[];
   while(weapons.length)kinds.push(drawRandom(weapons));
   const extraWeapons=kinds.filter(kind=>kind!=="blade");
   kinds.push(drawRandom(extraWeapons),drawRandom(extraWeapons));
-  kinds.push("machineGun","grenade");
+  kinds.push("machineGun","rocketLauncher","grenade");
   for(let i=0;i<3;i++)kinds.push(drawRandom(bonuses));
   return kinds.map((kind,index)=>{
     const {left,right,y}=zones[index];
@@ -424,6 +436,10 @@ function action(key){
   }
   if(player.weapon==="machineGun"&&key==="j"){
     fireMachineGun(player);
+    return;
+  }
+  if(player.weapon==="rocketLauncher"&&key==="j"){
+    fireRocketSalvo();
     return;
   }
   if((key==="w"||key===" "||key==="arrowup")&&player.grounded){
@@ -534,6 +550,64 @@ function advanceBullets(dt){
     }
     bullet.x+=bullet.dx*travel;
     return bullet.x>=0&&bullet.x<=W;
+  });
+}
+function nearestRocketTarget(rocket){
+  if(rocket.target?.hp&&rocket.target.delay<=0)return rocket.target;
+  let target=null,best=Infinity;
+  for(const enemy of enemies){
+    if(!enemy.hp||enemy.delay>0)continue;
+    const distance=Math.hypot(enemy.x-rocket.x,enemy.y-48*enemy.size-rocket.y);
+    if(distance<best){target=enemy;best=distance;}
+  }
+  rocket.target=target;
+  return target;
+}
+function fireRocketSalvo(){
+  if(player.impact>0||player.weapon!=="rocketLauncher")return;
+  const launcher=supplies.rocketLauncher;
+  const targets=enemies.filter(enemy=>enemy.hp&&enemy.delay<=0);
+  if(!targets.length)return;
+  const baseAngle=player.facing>0?0:Math.PI;
+  for(let i=0;i<launcher.rocketsPerSalvo;i++){
+    const angle=baseAngle+(i-(launcher.rocketsPerSalvo-1)/2)*.16;
+    rockets.push({
+      x:player.x+player.facing*22,
+      y:player.y-52+(i%2?5:-5),
+      vx:Math.cos(angle)*launcher.speed,
+      vy:Math.sin(angle)*launcher.speed,
+      target:targets[i%targets.length],
+      life:4.5
+    });
+  }
+  player.impact=launcher.cooldown;
+  spendWeaponUse(player);
+  updateHud();
+  tone(125,58,.24,"sawtooth",.075);
+}
+function advanceRockets(dt){
+  const launcher=supplies.rocketLauncher;
+  rockets=rockets.filter(rocket=>{
+    rocket.life-=dt;
+    const target=nearestRocketTarget(rocket);
+    if(!target||rocket.life<=0)return false;
+    const tx=target.x,ty=target.y-48*target.size;
+    const desired=Math.atan2(ty-rocket.y,tx-rocket.x);
+    const current=Math.atan2(rocket.vy,rocket.vx);
+    const difference=Math.atan2(Math.sin(desired-current),Math.cos(desired-current));
+    const angle=current+clamp(difference,-launcher.turnSpeed*dt,launcher.turnSpeed*dt);
+    rocket.vx=Math.cos(angle)*launcher.speed;
+    rocket.vy=Math.sin(angle)*launcher.speed;
+    rocket.x+=rocket.vx*dt;rocket.y+=rocket.vy*dt;
+    const hitRadius=18+14*target.size;
+    if(Math.hypot(tx-rocket.x,ty-rocket.y)<=hitRadius){
+      pulseEffects.push({x:rocket.x,y:rocket.y,life:rocketBlast.duration,pulse:rocketBlast});
+      shock(rocket.x,rocket.y,launcher.color,Math.sign(rocket.vx)||player.facing);
+      hit(target,launcher.damage,Math.sign(rocket.vx)||player.facing,1.45,true,true);
+      tone(175,48,.2,"sawtooth",.065);
+      return false;
+    }
+    return rocket.x>-100&&rocket.x<W+100&&rocket.y>-120&&rocket.y<H+120;
   });
 }
 function advanceGrenades(dt){
@@ -708,6 +782,7 @@ function spendWeaponUse(actor){
 }
 function canLootGear(actor,pickup){
   if(pickup.kind==="machineGun")return actor.kind!=="ally"&&!actor.weapon;
+  if(pickup.kind==="rocketLauncher")return actor===player&&!actor.weapon;
   if(pickup.kind==="grenade")return !actor.hasGrenade;
   const item=supplies[pickup.kind];
   if(item.uses){
@@ -729,7 +804,7 @@ function collectSupplies(actor=player){
       if(item.uses){
         if(tookWeapon||weaponClaimedByOtherAlly(actor,pickup))return true;
         actor.weapon=pickup.kind;actor.weaponUses=pickup.uses??item.uses;
-        if(pickup.kind==="machineGun"){
+        if(pickup.kind==="machineGun"||pickup.kind==="rocketLauncher"){
           actor.wind=0;actor.attackTarget=null;actor.swing=0;
         }
         actor.gearTarget=null;tookWeapon=true;
@@ -763,11 +838,52 @@ function shock(x,y,color,dir){
     effects.push({x,y,vx:dir*Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:.22+Math.random()*.22,color});
   }
 }
-const input=(...keys)=>keys.some(key=>held.has(key)||Array.from(touchKeys.values()).includes(key));
+const input=(...keys)=>keys.some(key=>held.has(key)||gamepadKeys.has(key)||Array.from(touchKeys.values()).includes(key));
 const gameKeys=new Set(["a","d","w","j","k","l"," ","arrowleft","arrowright","arrowup"]);
+const gamepadPressed=button=>Boolean(button&&(button.pressed||button.value>.5));
+function applyGamepad(pad){
+  const next=new Set();
+  if(pad?.connected!==false&&pad){
+    const horizontal=pad.axes?.[0]||0;
+    if(horizontal<-.28||gamepadPressed(pad.buttons?.[14]))next.add("a");
+    if(horizontal>.28||gamepadPressed(pad.buttons?.[15]))next.add("d");
+    // 虫虫使用 Nintendo / Switch 按键标识：A/B 与 X/Y 的位置和 Xbox 标准布局相反。
+    if(gamepadPressed(pad.buttons?.[1])||gamepadPressed(pad.buttons?.[12]))next.add("w");
+    if(gamepadPressed(pad.buttons?.[3])||gamepadPressed(pad.buttons?.[7]))next.add("j");
+    if(gamepadPressed(pad.buttons?.[0]))next.add("k");
+    if(gamepadPressed(pad.buttons?.[2]))next.add("l");
+    const pause=gamepadPressed(pad.buttons?.[9]);
+    const startRequested=(pause&&!previousGamepadPause)||(next.has("w")&&!previousGamepadKeys.has("w"));
+    if(["ready","lost","won"].includes(mode)&&startRequested){
+      begin();
+    }else{
+      if(mode==="playing")for(const key of ["w","j","k","l"]){
+        if(next.has(key)&&!previousGamepadKeys.has(key))action(key);
+      }
+      if(pause&&!previousGamepadPause&&(mode==="playing"||mode==="paused"))togglePause();
+    }
+    previousGamepadPause=pause;
+    ui.gamepadStatus.textContent="🎮 手柄已连接";
+    ui.gamepadStatus.classList.add("connected");
+  }else{
+    previousGamepadPause=false;
+    ui.gamepadStatus.textContent="🎮 等待手柄";
+    ui.gamepadStatus.classList.remove("connected");
+  }
+  gamepadKeys.clear();
+  for(const key of next)gamepadKeys.add(key);
+  previousGamepadKeys=next;
+}
+function pollGamepad(){
+  const pads=navigator.getGamepads?.()||[];
+  applyGamepad(Array.from(pads).find(pad=>pad?.connected));
+}
 window.addEventListener("keydown",event=>{
   const key=event.key.toLowerCase();
   if(event.metaKey||event.ctrlKey||event.altKey)return;
+  if(key==="enter"&&!event.repeat&&["ready","lost","won"].includes(mode)){
+    event.preventDefault();begin();return;
+  }
   if((key==="p"||key==="escape")&&!event.repeat&&(mode==="playing"||mode==="paused")){
     event.preventDefault();togglePause();return;
   }
@@ -1084,6 +1200,7 @@ function update(dt){
   collectSupplies();
   if(player.weapon==="machineGun"&&input("j"))fireMachineGun(player);
   advanceBullets(dt);
+  advanceRockets(dt);
   advanceGrenades(dt);
   updateBlade(dt);
   advanceBladeVolley(dt);
@@ -1209,6 +1326,10 @@ function drawItemIcon(kind,color){
   }else if(kind==="machineGun"){
     ctx.fillRect(-10,-5,14,7);ctx.fillRect(4,-4,7,3);
     limb([[-4,1],[-6,8]],4,color);
+  }else if(kind==="rocketLauncher"){
+    ctx.fillRect(-11,-6,19,9);ctx.fillRect(7,-4,5,5);
+    ctx.fillStyle="#ffe4a8";ctx.fillRect(-8,-3,11,3);
+    limb([[-3,2],[-6,9]],4,color);
   }else if(kind==="grenade"){
     ctx.beginPath();ctx.arc(0,3,7,0,Math.PI*2);ctx.fill();
     limb([[0,-4],[2,-8],[6,-8]],3,color);
@@ -1232,7 +1353,7 @@ function drawPickups(time){
     ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.stroke();
     drawItemIcon(item.kind,color);
     ctx.textAlign="center";ctx.font="700 16px sans-serif";ctx.fillStyle=color;
-    const label=item.uses===undefined?name:name+" · "+item.uses+(item.kind==="machineGun"?" 发":" 次");
+    const label=item.uses===undefined?name:name+" · "+item.uses+(item.kind==="machineGun"?" 发":item.kind==="rocketLauncher"?" 轮":" 次");
     ctx.fillText(label,0,-23);
     ctx.restore();
   }
@@ -1352,6 +1473,15 @@ function render(time){
   for(const bullet of bullets){
     limb([[bullet.x-bullet.dx*13,bullet.y],[bullet.x,bullet.y]],3,supplies.machineGun.color);
   }
+  for(const rocket of rockets){
+    const angle=Math.atan2(rocket.vy,rocket.vx);
+    ctx.save();ctx.translate(rocket.x,rocket.y);ctx.rotate(angle);
+    ctx.fillStyle="#ffdf84";ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-24,-6);ctx.lineTo(-20,0);ctx.lineTo(-24,6);ctx.closePath();ctx.fill();
+    ctx.fillStyle=supplies.rocketLauncher.color;ctx.fillRect(-11,-5,18,10);
+    ctx.fillStyle="#fff2cf";ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(6,-6);ctx.lineTo(6,6);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#a83c38";ctx.beginPath();ctx.moveTo(-5,-5);ctx.lineTo(-11,-11);ctx.lineTo(2,-5);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(-5,5);ctx.lineTo(-11,11);ctx.lineTo(2,5);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
   for(const shot of bladeShots){
     ctx.save();
     ctx.translate(shot.x,shot.y);
@@ -1386,6 +1516,7 @@ let prior=0;
 function frame(now){
   const dt=prior?Math.min((now-prior)/1000,.034):0;
   prior=now;
+  pollGamepad();
   if(mode==="playing")update(dt);
   render(now/1000);
   requestAnimationFrame(frame);
